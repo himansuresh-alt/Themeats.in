@@ -1,0 +1,1969 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10180f">
+<title>THEMEATS.IN | Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --dark:#10180f;--dark2:#1a2618;--cream:#fff5e9;
+ --orange:#f15a0a;--ink:#171b15;--muted:#77766f;
+ --line:#eee2d5;--white:#fffdfa
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.login-wrap{
+ min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:linear-gradient(135deg,#10180f,#263723)
+}
+.login-card{
+ background:var(--white);width:min(420px,100%);padding:35px;
+ border-radius:25px;box-shadow:0 25px 70px #0004
+}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1px}
+.brand span{color:var(--orange)}
+.sub{font-size:12px;color:var(--muted);margin:7px 0 25px}
+
+label{display:block;font-size:12px;font-weight:800;margin:14px 0 6px}
+input,select,textarea{
+ width:100%;padding:12px 13px;border:1px solid var(--line);
+ border-radius:11px;background:#fff;font-size:13px;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+
+.btn{
+ border:0;border-radius:11px;padding:12px 17px;font-size:12px;
+ font-weight:900;background:var(--orange);color:white
+}
+.btn.dark{background:var(--dark)}
+.btn.light{background:#f3e7da;color:var(--ink)}
+.btn.red{background:#b83224}
+.btn.green{background:#2e6b39}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.full{width:100%;margin-top:18px}
+.error{color:#b83224;font-size:12px;margin-top:12px;white-space:pre-wrap}
+
+.app{min-height:100vh}
+.sidebar{
+ position:fixed;inset:0 auto 0 0;width:235px;background:var(--dark);
+ color:white;padding:25px 17px;z-index:5
+}
+.sidebar .brand{padding:0 10px 28px}
+.side-label{font-size:10px;color:#9da995;letter-spacing:1.5px;padding:12px}
+.navbtn{
+ width:100%;border:0;background:transparent;color:#e8eee4;
+ text-align:left;padding:13px 12px;border-radius:10px;
+ font-weight:700;font-size:13px;margin:3px 0
+}
+.navbtn.active,.navbtn:hover{background:#ffffff18;color:#ff955d}
+.side-bottom{position:absolute;bottom:20px;left:17px;right:17px}
+
+.main{margin-left:235px;padding:25px 30px;max-width:1600px}
+.top{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:25px
+}
+.top h1{font-size:25px;margin:0}
+.top p{font-size:12px;color:var(--muted);margin:5px 0}
+
+.panel{
+ background:var(--white);border:1px solid var(--line);
+ border-radius:17px;padding:20px;margin-bottom:20px
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat small{color:var(--muted);font-weight:700;font-size:11px}
+.stat strong{display:block;font-size:27px;margin-top:8px}
+
+.toolbar{
+ display:flex;gap:10px;align-items:center;
+ justify-content:space-between;flex-wrap:wrap;margin-bottom:15px
+}
+.toolbar input,.toolbar select{max-width:230px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{
+ text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);
+ font-size:12px;vertical-align:middle
+}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+td strong{font-size:12px}
+.thumb{width:48px;height:42px;object-fit:cover;border-radius:8px;background:#eee}
+.pill{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#e8f2e5;color:#2d6a35;font-size:10px;font-weight:900
+}
+.pill.off{background:#f8e7e3;color:#a43b2e}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:7px 9px;font-size:10px}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.form-grid .wide{grid-column:1/-1}
+
+.modal{
+ position:fixed;inset:0;background:#0008;z-index:20;
+ display:grid;place-items:center;padding:15px
+}
+.modal-card{
+ width:min(600px,100%);max-height:90vh;overflow:auto;
+ background:var(--white);border-radius:20px;padding:23px
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{font-size:19px;margin:0}
+.close{
+ border:0;background:#f2e7db;border-radius:50%;
+ width:34px;height:34px;font-size:19px
+}
+
+.preview{
+ width:100%;height:190px;object-fit:contain;
+ background:#f4e8dc;border-radius:12px;margin-top:10px;
+ border:1px solid var(--line)
+}
+.image-picker{
+ border:2px dashed #e6cdb8;border-radius:14px;padding:18px;
+ background:#fffaf4;text-align:center;margin-top:8px
+}
+.image-picker input{border:0;background:transparent;padding:8px}
+.image-hint{font-size:11px;color:var(--muted);margin-top:7px}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+
+@media(max-width:900px){
+ .sidebar{width:68px;padding:20px 8px}
+ .sidebar .brand{font-size:0;padding:0 5px 25px}
+ .sidebar .brand span{font-size:19px}
+ .side-label,.navbtn .txt,.side-bottom .txt{display:none}
+ .navbtn{text-align:center;font-size:18px;padding:13px 4px}
+ .main{margin-left:68px;padding:20px 15px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+ .top{align-items:flex-start}
+ .top h1{font-size:21px}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:22px}
+ .panel{padding:14px}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .wide{grid-column:auto}
+ .toolbar input,.toolbar select{max-width:none;flex:1;min-width:130px}
+ .modal{padding:8px}
+ .modal-card{padding:18px;max-height:94vh}
+}
+@media print{
+ .sidebar,.top button,.toolbar,.actions,.no-print{display:none!important}
+ .main{margin:0;padding:0}
+ .panel,.stat{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="brand">THE<span>MEATS</span>.IN</div>
+  <div class="sub">ADMIN CONTROL PANEL · CHENNAI</div>
+
+  <form id="loginForm">
+   <label>Email address</label>
+   <input id="loginEmail" type="email" value="themieats@gmail.com" required>
+
+   <label>Password</label>
+   <input id="loginPassword" type="password" placeholder="Enter admin password" required>
+
+   <button class="btn full" type="submit" id="loginButton">
+    LOGIN TO DASHBOARD →
+   </button>
+   <div id="loginError" class="error"></div>
+  </form>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+<div id="app" class="app hidden">
+
+ <aside class="sidebar">
+  <div class="brand">THE<span>MEATS</span></div>
+  <div class="side-label">MAIN MENU</div>
+
+  <button class="navbtn active" data-page="overview">
+   ▦ <span class="txt">Overview</span>
+  </button>
+
+  <button class="navbtn" data-page="products">
+   ♧ <span class="txt">Products</span>
+  </button>
+
+  <button class="navbtn" data-page="orders">
+   ▤ <span class="txt">Orders</span>
+  </button>
+
+  <button class="navbtn" data-page="banner">
+   ▧ <span class="txt">Hero Banner</span>
+  </button>
+
+  <div class="side-bottom">
+   <button class="navbtn" id="refreshBtn">↻ <span class="txt">Refresh data</span></button>
+   <button class="navbtn" id="logoutBtn">⇥ <span class="txt">Logout</span></button>
+  </div>
+ </aside>
+
+ <main class="main">
+
+  <div class="top">
+   <div>
+    <h1 id="pageTitle">Overview</h1>
+    <p>THEMEATS.IN store management</p>
+   </div>
+   <button class="btn dark" id="topRefresh">↻ Refresh</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="page-overview">
+
+   <div class="stats">
+    <div class="stat"><small>ACTIVE PRODUCTS</small><strong id="statProducts">0</strong></div>
+    <div class="stat"><small>TOTAL ORDERS</small><strong id="statOrders">0</strong></div>
+    <div class="stat"><small>PENDING ORDERS</small><strong id="statPending">0</strong></div>
+    <div class="stat"><small>TODAY'S ORDERS</small><strong id="statToday">0</strong></div>
+    <div class="stat"><small>TOMORROW DELIVERIES</small><strong id="statTomorrow">0</strong></div>
+   </div>
+
+   <div class="panel">
+    <div class="toolbar">
+     <h3>Recent Orders</h3>
+     <button class="btn light" onclick="showPage('orders')">View all orders →</button>
+    </div>
+
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>Order</th><th>Customer</th><th>Phone</th>
+        <th>Total</th><th>Status</th><th>Date</th>
+       </tr>
+      </thead>
+      <tbody id="recentOrders"></tbody>
+     </table>
+    </div>
+   </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="page-products" class="hidden">
+   <div class="panel">
+
+    <div class="toolbar">
+     <h3>Manage Products</h3>
+     <button class="btn" id="addProductBtn">+ Add Product</button>
+    </div>
+
+    <div class="toolbar">
+     <input id="productSearch" placeholder="Search products...">
+     <select id="productCategory">
+      <option value="">All categories</option>
+      <option>Chicken</option>
+      <option>Mutton</option>
+     </select>
+    </div>
+
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>Image</th><th>Product</th><th>Category</th>
+        <th>Price</th><th>Visibility</th><th>Actions</th>
+       </tr>
+      </thead>
+      <tbody id="productRows"></tbody>
+     </table>
+    </div>
+
+   </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="page-orders" class="hidden">
+   <div class="panel">
+
+    <div class="toolbar">
+     <h3>Customer Orders</h3>
+     <div class="actions">
+      <button class="btn light" id="csvBtn">↓ Download CSV</button>
+      <button class="btn dark" onclick="window.print()">Print</button>
+     </div>
+    </div>
+
+    <div class="toolbar">
+     <input type="date" id="dateFrom" aria-label="From date">
+     <input type="date" id="dateTo" aria-label="To date">
+
+     <select id="orderStatus">
+      <option value="">All statuses</option>
+      <option value="pending">Pending</option>
+      <option value="confirmed">Confirmed</option>
+      <option value="processing">Processing</option>
+      <option value="delivered">Delivered</option>
+      <option value="cancelled">Cancelled</option>
+     </select>
+
+     <label for="deliveryOn">Delivery on</label>
+     <input type="date" id="deliveryOn">
+     <button class="btn" type="button" onclick="showDelivery(0)">Today delivery</button>
+     <button class="btn dark" type="button" onclick="showDelivery(1)">Tomorrow delivery</button>
+
+     <input id="orderSearch" placeholder="Search name / phone">
+     <button class="btn light" id="clearFilters">Clear</button>
+    </div>
+
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>Order ID</th><th>Customer</th><th>Phone</th>
+        <th>Address</th><th>Payment</th><th>Total</th>
+        <th>Status</th><th>Date</th><th>Delivery</th><th>Action</th>
+       </tr>
+      </thead>
+      <tbody id="orderRows"></tbody>
+     </table>
+    </div>
+
+   </div>
+  </section>
+
+
+<!-- HERO BANNER MANAGEMENT -->
+<section id="page-banner" class="hidden">
+ <div class="panel">
+
+  <div class="toolbar">
+   <div>
+    <h3>Homepage Hero Banners</h3>
+    <p style="font-size:12px;color:var(--muted);margin:5px 0 0">
+     Upload multiple images and videos for homepage.
+    </p>
+   </div>
+   <span class="pill">Image + Video</span>
+  </div>
+
+  <label>Current Banners</label>
+  <div id="heroBannerPreviewList"
+       style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0">
+  </div>
+
+  <div class="image-picker">
+   <strong>Choose multiple images / videos</strong>
+   <input
+    id="heroBannerFiles"
+    type="file"
+    accept="image/*,video/*"
+    multiple
+   >
+   <div class="image-hint">
+    JPG, PNG, WEBP, MP4 · Maximum 5 MB per file
+   </div>
+  </div>
+
+  <label style="margin-top:15px">Selected Media Preview</label>
+  <div id="heroBannerSelectedPreview"
+       style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0">
+  </div>
+
+  <div class="actions" style="margin-top:15px">
+   <button class="btn" id="saveHeroBannersBtn" type="button">
+    SAVE ALL BANNERS
+   </button>
+  </div>
+
+  <div id="heroBannerMessage" class="error"
+       aria-live="polite"></div>
+
+  <p class="image-hint">
+   Homepage banners rotate automatically every 3 seconds.
+   Images and MP4 videos are stored in the public products Storage bucket.
+  </p>
+
+ </div>
+</section>
+
+
+ </main>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="modal hidden">
+ <div class="modal-card">
+
+  <div class="modal-head">
+   <h2 id="productModalTitle">Add Product</h2>
+   <button class="close" onclick="closeProductModal()">×</button>
+  </div>
+
+  <form id="productForm">
+   <input type="hidden" id="productId">
+
+   <div class="form-grid">
+
+    <div class="wide">
+     <label>Product name *</label>
+     <input id="pName" required placeholder="Chicken Curry Cut">
+    </div>
+
+    <div>
+     <label>Category *</label>
+     <select id="pCategory" required>
+      <option value="Chicken">Chicken</option>
+      <option value="Mutton">Mutton</option>
+     </select>
+    </div>
+
+    <div>
+     <label id="priceLabel">Price per 500g (₹) *</label>
+     <input
+ id="pPrice"
+ type="number"
+ min="0.01"
+ step="0.01"
+ required
+ placeholder="250"
+>
+    </div>
+
+ <div>
+ <label>Quantity Type *</label>
+ <select id="pQuantityType" required>
+  <option value="weight">Weight – Per 500g</option>
+  <option value="pack">Fixed Pack</option>
+ </select>
+</div>
+
+<div id="packSizeField" class="hidden">
+ <label>Pieces per Pack *</label>
+ <input
+  id="pPackSize"
+  type="number"
+  min="1"
+  max="100"
+  step="1"
+  placeholder="Example: 6"
+ >
+</div>
+
+    <div>
+     <label>Tag</label>
+     <input id="pTag" placeholder="FRESH">
+    </div>
+
+    <div class="wide">
+     <label>Description</label>
+     <textarea id="pDescription" rows="2"></textarea>
+    </div>
+
+    <div class="wide">
+     <label>Product Image</label>
+
+     <div class="image-picker">
+      <strong>Choose image from mobile gallery</strong>
+      <input
+       id="pImageFile"
+       type="file"
+       accept="image/*"
+      >
+      <div class="image-hint">
+       JPG, PNG, WEBP · Maximum 5 MB
+      </div>
+     </div>
+
+     <img
+      id="imagePreview"
+      class="preview hidden"
+      alt="Product image preview"
+     >
+
+     <button
+      type="button"
+      class="btn light"
+      id="removeImageBtn"
+      style="margin-top:10px"
+     >
+      Remove Selected Image
+     </button>
+
+     <label>Or enter Image URL</label>
+     <input id="pImage" type="url" placeholder="https://...">
+    </div>
+
+   </div>
+
+   <button class="btn full" type="submit" id="saveProductBtn">
+    SAVE PRODUCT
+   </button>
+
+   <div id="productError" class="error"></div>
+  </form>
+ </div>
+</div>
+
+<!-- ORDER DETAILS MODAL -->
+<div id="orderModal" class="modal hidden">
+ <div class="modal-card">
+  <div class="modal-head">
+   <h2>Order Details</h2>
+   <button class="close" onclick="closeOrderModal()">×</button>
+  </div>
+  <div id="orderDetailContent"></div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+/* =========================================
+   THEMEATS.IN ADMIN - SUPABASE
+========================================= */
+
+const SUPABASE_URL = 'https://glgnzeyxfviuzmnoerhc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_SCpzvWe5R609g4GPjqKv6A_RLKPVG-H';
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let allProducts = [];
+let allOrders = [];
+let currentUser = null;
+
+let selectedProductImage = null;
+let imagePreviewObjectURL = null;
+
+
+let selectedHeroBannerFiles = [];
+let heroBannerPreviewObjectURLs = [];
+let savedHeroBanners = [];
+
+const $ = id => document.getElementById(id);
+
+/* PRE-ORDER: delivery = next day (IST), 7-10 AM */
+const istDate = ms => new Date(ms).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const deliveryDate = o => o.created_at ? istDate(Date.parse(o.created_at) + 864e5) : '';
+
+const money = value =>
+ '₹' + Number(value || 0).toLocaleString('en-IN', {
+  maximumFractionDigits:2
+ });
+
+const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+})[c]);
+
+function showError(id,message) {
+ $(id).textContent = message || '';
+}
+
+/* =========================================
+   PRODUCT IMAGE PREVIEW
+========================================= */
+
+function clearSelectedImage() {
+ selectedProductImage = null;
+
+ if ($('pImageFile')) {
+  $('pImageFile').value = '';
+ }
+
+ if (imagePreviewObjectURL) {
+  URL.revokeObjectURL(imagePreviewObjectURL);
+  imagePreviewObjectURL = null;
+ }
+}
+
+function hideImagePreview() {
+ const preview = $('imagePreview');
+ preview.classList.add('hidden');
+ preview.removeAttribute('src');
+ preview.onerror = null;
+ preview.onload = null;
+}
+
+function showImagePreview(src) {
+ const preview = $('imagePreview');
+
+ preview.onerror = () => {
+  preview.classList.add('hidden');
+  preview.removeAttribute('src');
+  showError('productError','Unable to load image. Please check the image.');
+ };
+
+ preview.onload = () => {
+  preview.classList.remove('hidden');
+  showError('productError','');
+ };
+
+ preview.src = src;
+}
+
+$('pImageFile').addEventListener('change',event => {
+ const file = event.target.files[0];
+
+ if (!file) return;
+
+ const allowedTypes = [
+  'image/jpeg',
+  'image/png',
+  'image/webp'
+ ];
+
+ if (!allowedTypes.includes(file.type)) {
+  clearSelectedImage();
+  hideImagePreview();
+  showError('productError','Please select JPG, PNG or WEBP image.');
+  return;
+ }
+
+ if (file.size > 5 * 1024 * 1024) {
+  clearSelectedImage();
+  hideImagePreview();
+  showError('productError','Image must be below 5 MB.');
+  return;
+ }
+
+ if (imagePreviewObjectURL) {
+  URL.revokeObjectURL(imagePreviewObjectURL);
+  imagePreviewObjectURL = null;
+ }
+
+ selectedProductImage = file;
+ imagePreviewObjectURL = URL.createObjectURL(file);
+
+ $('pImage').value = '';
+ showImagePreview(imagePreviewObjectURL);
+});
+
+$('pImage').addEventListener('input',() => {
+ if (selectedProductImage) {
+  clearSelectedImage();
+ }
+
+ const url = $('pImage').value.trim();
+
+ if (!url) {
+  hideImagePreview();
+  return;
+ }
+
+ showImagePreview(url);
+});
+
+$('removeImageBtn').addEventListener('click',() => {
+ clearSelectedImage();
+ $('pImage').value = '';
+ hideImagePreview();
+ showError('productError','');
+});
+
+/* =========================================
+   SUPABASE STORAGE PRODUCT IMAGE UPLOAD
+========================================= */
+
+async function uploadProductImage(file) {
+
+ if (!currentUser) {
+  throw new Error('Please login again before uploading.');
+ }
+
+ const extensionMap = {
+  'image/jpeg':'jpg',
+  'image/png':'png',
+  'image/webp':'webp'
+ };
+
+ const extension = extensionMap[file.type];
+
+ if (!extension) {
+  throw new Error('Unsupported image format.');
+ }
+
+ const filePath =
+  'products/' + crypto.randomUUID() + '.' + extension;
+
+ const {data,error} = await sb.storage
+  .from('products')
+  .upload(filePath,file,{
+   cacheControl:'3600',
+   upsert:false,
+   contentType:file.type
+  });
+
+ if (error) throw error;
+
+ const {data:publicData} = sb.storage
+  .from('products')
+  .getPublicUrl(data.path);
+
+ if (!publicData?.publicUrl) {
+  throw new Error('Could not generate public image URL.');
+ }
+
+ return publicData.publicUrl;
+}
+
+/* =========================================
+   CATEGORY UNIT RULE
+   CHICKEN = 500g
+   MUTTON = 250g
+========================================= */
+
+/* =========================================
+   PRODUCT QUANTITY TYPE
+========================================= */
+
+function updateCategoryUnit() {
+ const type = $('pQuantityType').value;
+ const packField = $('packSizeField');
+ const packSize = $('pPackSize');
+
+ if (type === 'pack') {
+  packField.classList.remove('hidden');
+  packSize.required = true;
+
+  $('priceLabel').textContent = 'Price per Pack (₹) *';
+ } else {
+  packField.classList.add('hidden');
+  packSize.required = false;
+  packSize.value = '';
+
+  $('priceLabel').textContent = 'Price per 500g (₹) *';
+ }
+}
+
+$('pQuantityType').addEventListener('change', updateCategoryUnit);
+
+$('pCategory').addEventListener('change', () => {
+ $('pQuantityType').value = 'weight';
+ updateCategoryUnit();
+});
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+async function checkSession() {
+ try {
+  const {data,error} = await sb.auth.getSession();
+
+  if (error) throw error;
+
+  const session = data.session;
+
+  if (!session) {
+   showLogin();
+   return;
+  }
+
+  currentUser = session.user;
+
+  if (currentUser.app_metadata?.role !== 'admin') {
+   await sb.auth.signOut();
+   showLogin('This account does not have admin access.');
+   return;
+  }
+
+  $('loginScreen').classList.add('hidden');
+  $('app').classList.remove('hidden');
+
+  await refreshAll();
+
+ } catch(err) {
+  showLogin(err.message || 'Unable to check login session.');
+ }
+}
+
+function showLogin(message='') {
+ $('loginScreen').classList.remove('hidden');
+ $('app').classList.add('hidden');
+ showError('loginError',message);
+}
+
+$('loginForm').addEventListener('submit',async e => {
+ e.preventDefault();
+
+ const button = $('loginButton');
+
+ button.disabled = true;
+ button.textContent = 'CHECKING...';
+
+ showError('loginError','');
+
+ try {
+  const {data,error} = await sb.auth.signInWithPassword({
+   email:$('loginEmail').value.trim(),
+   password:$('loginPassword').value
+  });
+
+  if (error) throw error;
+
+  if (data.user?.app_metadata?.role !== 'admin') {
+   await sb.auth.signOut();
+   throw new Error('Admin permission not found for this account.');
+  }
+
+  currentUser = data.user;
+  $('loginPassword').value = '';
+
+  $('loginScreen').classList.add('hidden');
+  $('app').classList.remove('hidden');
+
+  await refreshAll();
+
+ } catch(err) {
+  showError('loginError',err.message || 'Login failed.');
+
+ } finally {
+  button.disabled = false;
+  button.textContent = 'LOGIN TO DASHBOARD →';
+ }
+});
+
+async function logout() {
+ await sb.auth.signOut();
+ currentUser = null;
+ showLogin();
+}
+
+$('logoutBtn').addEventListener('click',logout);
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function showPage(page) {
+ ['overview','products','orders','banner'].forEach(name => {
+  $('page-'+name).classList.toggle('hidden',name !== page);
+ });
+
+ document.querySelectorAll('.navbtn[data-page]').forEach(btn => {
+  btn.classList.toggle('active',btn.dataset.page === page);
+ });
+
+ $('pageTitle').textContent =
+  page === 'banner'
+   ? 'Hero Banner'
+   : page.charAt(0).toUpperCase() + page.slice(1);
+
+ if (page === 'products') renderProducts();
+ if (page === 'orders') renderOrders();
+ if (page === 'banner') loadHeroBanner();
+}
+
+document.querySelectorAll('.navbtn[data-page]').forEach(btn => {
+ btn.addEventListener('click',() => showPage(btn.dataset.page));
+});
+
+/* =========================================
+   LOAD DATA
+========================================= */
+
+async function refreshAll() {
+ try {
+  await Promise.all([
+   loadProducts(),
+   loadOrders()
+  ]);
+
+  renderOverview();
+
+ } catch(err) {
+  alert('Unable to refresh data: ' + err.message);
+ }
+}
+
+$('refreshBtn').addEventListener('click',refreshAll);
+$('topRefresh').addEventListener('click',refreshAll);
+
+async function loadProducts() {
+ const {data,error} = await sb
+  .from('meat_products')
+  .select('*')
+  .order('created_at',{ascending:false});
+
+ if (error) throw error;
+
+ allProducts = data || [];
+ renderProducts();
+}
+
+async function loadOrders() {
+ const {data,error} = await sb
+  .from('meat_orders')
+  .select('*')
+  .order('created_at',{ascending:false});
+
+ if (error) throw error;
+
+ allOrders = data || [];
+
+ renderOrders();
+ renderOverview();
+}
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+function renderOverview() {
+ const today = new Date().toLocaleDateString('en-CA');
+
+ $('statProducts').textContent =
+  allProducts.filter(p => p.is_active).length;
+
+ $('statOrders').textContent = allOrders.length;
+
+ $('statPending').textContent =
+  allOrders.filter(o => (o.status || 'pending') === 'pending').length;
+
+ $('statToday').textContent =
+  allOrders.filter(o =>
+   o.created_at &&
+   new Date(o.created_at).toLocaleDateString('en-CA') === today
+  ).length;
+
+ $('statTomorrow').textContent =
+  allOrders.filter(o => o.status !== 'cancelled' && deliveryDate(o) === istDate(Date.now() + 864e5)).length;
+
+ const recent = allOrders.slice(0,7);
+
+ $('recentOrders').innerHTML = recent.length
+  ? recent.map(o => `
+   <tr>
+    <td><strong>#${safe(String(o.id).slice(0,8))}</strong></td>
+    <td>${safe(o.customer_name)}</td>
+    <td>${safe(o.phone)}</td>
+    <td>${money(o.subtotal)}</td>
+    <td><span class="pill">${safe(o.status || 'pending')}</span></td>
+    <td>${o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : ''}</td>
+   </tr>
+  `).join('')
+  : '<tr><td colspan="6" class="empty">No orders received yet.</td></tr>';
+}
+
+/* =========================================
+   PRODUCT MANAGEMENT
+========================================= */
+
+function renderProducts() {
+ const search = ($('productSearch')?.value || '').toLowerCase();
+ const category = $('productCategory')?.value || '';
+
+ const list = allProducts.filter(p =>
+  (!search || (p.name || '').toLowerCase().includes(search)) &&
+  (!category || p.category === category)
+ );
+
+ $('productRows').innerHTML = list.length
+  ? list.map(p => `
+   <tr>
+    <td>
+     ${p.image_url
+      ? `<img class="thumb" src="${safe(p.image_url)}" alt="${safe(p.name)}" onerror="this.style.display='none'">`
+      : '—'}
+    </td>
+
+    <td>
+     <strong>${safe(p.name)}</strong><br>
+     <small>${safe(p.description || '')}</small>
+    </td>
+
+    <td>${safe(p.category)}</td>
+
+    <td>
+     <strong>${money(p.price)}</strong><br>
+     <small>
+ ${
+  p.quantity_type === 'pack'
+   ? 'Pack of ' + safe(p.pack_size)
+   : '500g'
+ }
+</small>
+    </td>
+
+    <td>
+     <span class="pill ${p.is_active ? '' : 'off'}">
+      ${p.is_active ? 'Active' : 'Hidden'}
+     </span>
+    </td>
+
+    <td>
+     <div class="actions">
+      <button class="btn light" onclick="editProduct('${safe(p.id)}')">Edit</button>
+
+      <button class="btn ${p.is_active ? 'dark' : 'green'}"
+       onclick="toggleProduct('${safe(p.id)}',${!p.is_active})">
+       ${p.is_active ? 'Hide' : 'Show'}
+      </button>
+
+      <button class="btn red"
+       onclick="deleteProduct('${safe(p.id)}')">
+       Delete
+      </button>
+     </div>
+    </td>
+   </tr>
+  `).join('')
+  : '<tr><td colspan="6" class="empty">No products found.</td></tr>';
+}
+
+$('productSearch').addEventListener('input',renderProducts);
+$('productCategory').addEventListener('change',renderProducts);
+
+/* =========================================
+   ADD PRODUCT MODAL
+========================================= */
+
+function openProductModal() {
+ $('productForm').reset();
+
+ clearSelectedImage();
+ hideImagePreview();
+
+ $('productId').value = '';
+ $('pImage').value = '';
+
+ $('productModalTitle').textContent = 'Add Product';
+
+ updateCategoryUnit();
+
+ showError('productError','');
+
+ $('productModal').classList.remove('hidden');
+}
+
+function closeProductModal() {
+ $('productModal').classList.add('hidden');
+}
+
+$('addProductBtn').addEventListener('click',openProductModal);
+
+/* =========================================
+   EDIT PRODUCT
+========================================= */
+
+function editProduct(id) {
+ const p = allProducts.find(item => String(item.id) === String(id));
+
+ if (!p) return;
+
+ clearSelectedImage();
+ hideImagePreview();
+
+ $('productId').value = p.id;
+ $('pName').value = p.name || '';
+ $('pCategory').value = p.category || 'Chicken';
+ $('pPrice').value = p.price ?? '';
+  $('pQuantityType').value = p.quantity_type || 'weight';
+$('pPackSize').value = p.pack_size ?? '';
+ $('pTag').value = p.tag || '';
+ $('pDescription').value = p.description || '';
+
+ updateCategoryUnit();
+
+ $('pImage').value = p.image_url || '';
+
+ $('productModalTitle').textContent = 'Edit Product';
+
+ if (p.image_url) {
+  showImagePreview(p.image_url);
+ }
+
+ showError('productError','');
+
+ $('productModal').classList.remove('hidden');
+}
+
+/* =========================================
+   SAVE / UPDATE PRODUCT
+========================================= */
+
+$('productForm').addEventListener('submit',async e => {
+ e.preventDefault();
+
+ const button = $('saveProductBtn');
+
+ button.disabled = true;
+ button.textContent = 'SAVING...';
+
+ showError('productError','');
+
+ const id = $('productId').value;
+
+ try {
+  let imageUrl = $('pImage').value.trim() || null;
+
+  if (selectedProductImage) {
+   button.textContent = 'UPLOADING IMAGE...';
+   imageUrl = await uploadProductImage(selectedProductImage);
+  }
+
+  const category = $('pCategory').value;
+const quantityType = $('pQuantityType').value;
+const packSize = quantityType === 'pack'
+ ? Number($('pPackSize').value)
+ : null;
+
+if (quantityType === 'pack') {
+ if (
+  category !== 'Chicken' ||
+  !Number.isInteger(packSize) ||
+  packSize < 1 ||
+  packSize > 100
+ ) {
+  throw new Error('Enter a valid pack size for Chicken.');
+ }
+}
+
+const payload = {
+ name:$('pName').value.trim(),
+ category:category,
+ price:Number($('pPrice').value),
+ unit:quantityType === 'pack' ? 'pack' : '500g',
+ quantity_type:quantityType,
+ pack_size:packSize,
+ tag:$('pTag').value.trim() || 'FRESH',
+ description:$('pDescription').value.trim(),
+ image_url:imageUrl
+};
+
+  if (!payload.name) {
+   throw new Error('Please enter product name.');
+  }
+
+  if (!Number.isFinite(payload.price) || payload.price < 0) {
+   throw new Error('Please enter a valid product price.');
+  }
+
+  button.textContent = 'SAVING PRODUCT...';
+
+  let result;
+
+  if (id) {
+   result = await sb
+    .from('meat_products')
+    .update(payload)
+    .eq('id',id);
+
+  } else {
+   payload.is_active = true;
+   result = await sb.from('meat_products').insert(payload);
+  }
+
+  if (result.error) throw result.error;
+
+  closeProductModal();
+  clearSelectedImage();
+
+  await loadProducts();
+  renderOverview();
+
+  alert(id ? 'Product updated successfully.' : 'Product added successfully.');
+
+ } catch(err) {
+  showError('productError',err.message || 'Unable to save product.');
+
+ } finally {
+  button.disabled = false;
+  button.textContent = 'SAVE PRODUCT';
+ }
+});
+
+/* =========================================
+   HIDE / SHOW PRODUCT
+========================================= */
+
+async function toggleProduct(id,active) {
+ try {
+  const {error} = await sb
+   .from('meat_products')
+   .update({is_active:active})
+   .eq('id',id);
+
+  if (error) throw error;
+
+  await loadProducts();
+  renderOverview();
+
+ } catch(err) {
+  alert('Unable to update product: ' + err.message);
+ }
+}
+
+/* =========================================
+   DELETE PRODUCT
+========================================= */
+
+async function deleteProduct(id) {
+ if (!confirm('Permanently delete this product?')) return;
+
+ try {
+  const {error} = await sb
+   .from('meat_products')
+   .delete()
+   .eq('id',id);
+
+  if (error) throw error;
+
+  await loadProducts();
+  renderOverview();
+
+  alert('Product deleted.');
+
+ } catch(err) {
+  alert('Unable to delete product: ' + err.message);
+ }
+}
+
+/* =========================================
+   ORDER MANAGEMENT
+========================================= */
+
+function filteredOrders() {
+ const from = $('dateFrom').value;
+ const to = $('dateTo').value;
+ const status = $('orderStatus').value;
+ const search = $('orderSearch').value.toLowerCase();
+
+ return allOrders.filter(o => {
+  const date = o.created_at
+   ? new Date(o.created_at).toLocaleDateString('en-CA')
+   : '';
+
+  if (from && date < from) return false;
+  if (to && date > to) return false;
+  if ($('deliveryOn').value && deliveryDate(o) !== $('deliveryOn').value) return false;
+
+  if (status && (o.status || 'pending') !== status) {
+   return false;
+  }
+
+  if (
+   search &&
+   !(`${o.customer_name || ''} ${o.phone || ''} ${o.id || ''}`)
+    .toLowerCase()
+    .includes(search)
+  ) {
+   return false;
+  }
+
+  return true;
+ });
+}
+
+function renderOrders() {
+ if (!$('orderRows')) return;
+
+ const list = filteredOrders();
+
+ $('orderRows').innerHTML = list.length
+  ? list.map(o => `
+   <tr>
+    <td><strong>#${safe(String(o.id).slice(0,8))}</strong></td>
+    <td>${safe(o.customer_name)}</td>
+    <td>${safe(o.phone)}</td>
+    <td>
+     ${safe(o.address)}<br>
+     <small>${safe(o.pincode)}</small>
+    </td>
+    <td>${safe(o.payment_method)}</td>
+    <td><strong>${money(o.subtotal)}</strong></td>
+    <td>
+     <select aria-label="Order status"
+      onchange="updateOrderStatus('${safe(o.id)}',this.value)">
+      ${['pending','confirmed','processing','delivered','cancelled']
+       .map(s => `
+        <option value="${s}" ${(o.status || 'pending') === s ? 'selected' : ''}>
+         ${s}
+        </option>
+       `).join('')}
+     </select>
+    </td>
+    <td>${o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : ''}</td>
+    <td><strong>${deliveryDate(o)}</strong><br><small>7–10 AM</small></td>
+    <td>
+     <button class="btn light" onclick="viewOrder('${safe(o.id)}')">
+      Details
+     </button>
+    </td>
+   </tr>
+  `).join('')
+  : '<tr><td colspan="10" class="empty">No matching orders.</td></tr>';
+}
+
+function showDelivery(days) {
+ $('deliveryOn').value = istDate(Date.now() + days * 864e5);
+ renderOrders();
+}
+
+['dateFrom','dateTo','deliveryOn','orderStatus','orderSearch'].forEach(id => {
+ $(id).addEventListener('input',renderOrders);
+ $(id).addEventListener('change',renderOrders);
+});
+
+$('clearFilters').addEventListener('click',() => {
+ ['dateFrom','dateTo','deliveryOn','orderSearch'].forEach(id => {
+  $(id).value = '';
+ });
+ $('orderStatus').value = '';
+ renderOrders();
+});
+
+/* =========================================
+   UPDATE ORDER STATUS
+========================================= */
+
+async function updateOrderStatus(id,status) {
+ try {
+  const {error} = await sb
+   .from('meat_orders')
+   .update({status})
+   .eq('id',id);
+
+  if (error) throw error;
+
+  const order = allOrders.find(o => String(o.id) === String(id));
+  if (order) order.status = status;
+
+  renderOverview();
+  alert('Order status updated.');
+
+ } catch(err) {
+  alert('Status update failed: ' + err.message);
+  await loadOrders();
+ }
+}
+
+/* =========================================
+   ORDER DETAILS
+========================================= */
+
+async function viewOrder(id) {
+ const order = allOrders.find(o => String(o.id) === String(id));
+ if (!order) return;
+
+ $('orderDetailContent').innerHTML = `
+  <p><b>Order ID:</b> ${safe(order.id)}</p>
+  <p><b>Customer:</b> ${safe(order.customer_name)}</p>
+  <p><b>Phone:</b> ${safe(order.phone)}</p>
+  <p><b>Address:</b> ${safe(order.address)}, ${safe(order.pincode)}</p>
+  <p><b>Payment:</b> ${safe(order.payment_method)}</p>
+  <p><b>Delivery:</b> ${deliveryDate(order)}, 7–10 AM</p>
+  <p><b>Subtotal:</b> ${money(order.subtotal)}</p>
+  <p><b>Status:</b> ${safe(order.status || 'pending')}</p>
+  <hr>
+  <h3>Order Items</h3>
+  <div id="orderItemsContent">Loading items...</div>
+ `;
+
+ $('orderModal').classList.remove('hidden');
+
+ try {
+  const {data,error} = await sb
+   .from('meat_order_items')
+   .select('*')
+   .eq('order_id',order.id);
+
+  if (error) throw error;
+
+  $('orderItemsContent').innerHTML = data?.length
+   ? data.map(item => `
+    <div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee2d5">
+     <span>
+      ${safe(item.product_name)} ·
+      ${safe(item.unit)} × ${safe(item.quantity)}
+     </span>
+     <b>${money(item.line_total)}</b>
+    </div>
+   `).join('')
+   : 'No item details found.';
+
+ } catch(err) {
+  $('orderItemsContent').textContent =
+   'Could not load items: ' + err.message;
+ }
+}
+
+function closeOrderModal() {
+ $('orderModal').classList.add('hidden');
+}
+
+
+/* COMPLETE ORDER CSV EXPORT */
+
+$('csvBtn').addEventListener('click', async () => {
+  const button = $('csvBtn');
+  const rows = filteredOrders();
+
+  if (!rows.length) {
+    return alert('No orders to export.');
+  }
+
+  button.disabled = true;
+
+  try {
+    const orderIds = rows.map(o => o.id);
+
+    const { data: items, error } = await sb
+      .from('meat_order_items')
+      .select('order_id,product_name,unit_price,unit,quantity,line_total')
+      .in('order_id', orderIds);
+
+    if (error) throw error;
+
+    const headers = [
+      'Order Number',
+      'Order ID',
+      'Customer Name',
+      'Phone',
+      'Address',
+      'Pincode',
+      'Product Name',
+      'Quantity',
+      'Unit',
+      'Unit Price',
+      'Item Total',
+      'Order Total',
+      'Payment Method',
+      'Order Status',
+      'Order Date',
+      'Delivery Date',
+      'Delivery Slot'
+    ];
+
+    const csvRows = [];
+
+    rows.forEach(order => {
+      const orderItems = (items || []).filter(
+        item => item.order_id === order.id
+      );
+
+      if (!orderItems.length) {
+        csvRows.push([
+          order.order_number || '',
+          order.id,
+          order.customer_name,
+          order.phone,
+          order.address,
+          order.pincode,
+          'No item details',
+          '',
+          '',
+          '',
+          '',
+          order.subtotal,
+          order.payment_method,
+          order.status,
+          order.created_at,
+          deliveryDate(order),
+          '7-10 AM'
+        ]);
+        return;
+      }
+
+      orderItems.forEach(item => {
+        csvRows.push([
+          order.order_number || '',
+          order.id,
+          order.customer_name,
+          order.phone,
+          order.address,
+          order.pincode,
+          item.product_name,
+          item.quantity,
+          item.unit,
+          item.unit_price,
+          item.line_total,
+          order.subtotal,
+          order.payment_method,
+          order.status,
+          order.created_at,
+          deliveryDate(order),
+          '7-10 AM'
+        ]);
+      });
+    });
+
+    const escapeCSV = value =>
+      '"' + String(value ?? '').replace(/"/g, '""') + '"';
+
+    const csv = [headers, ...csvRows]
+      .map(row => row.map(escapeCSV).join(','))
+      .join('\r\n');
+
+    const blob = new Blob(
+      ['\uFEFF' + csv],
+      { type: 'text/csv;charset=utf-8;' }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+
+    a.href = url;
+    a.download = 'themeats-complete-orders.csv';
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+    alert('Complete order report downloaded successfully.');
+
+  } catch (err) {
+    alert('Order export failed: ' + (err.message || err));
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+
+
+/* =====================================
+   MULTIPLE HERO BANNER MANAGEMENT
+===================================== */
+
+function setHeroBannerMessage(message, isError = true) {
+  const el = $('heroBannerMessage');
+  el.textContent = message || '';
+  el.style.color = isError ? '#b83224' : '#2e6b39';
+}
+
+function clearHeroBannerSelection() {
+  selectedHeroBannerFiles = [];
+
+  heroBannerPreviewObjectURLs.forEach(url => {
+    URL.revokeObjectURL(url);
+  });
+
+  heroBannerPreviewObjectURLs = [];
+
+  $('heroBannerFiles').value = '';
+  renderSelectedHeroBanners();
+}
+
+function getHeroMediaType(file) {
+  return file.type.startsWith('video/') ? 'video' : 'image';
+}
+
+/* RENDER SAVED BANNERS */
+
+function renderSavedHeroBanners() {
+  const container = $('heroBannerPreviewList');
+  container.replaceChildren();
+
+  if (!savedHeroBanners.length) {
+    container.textContent = 'No banners uploaded yet.';
+    return;
+  }
+
+  savedHeroBanners.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.style.cssText =
+      'border:1px solid #ddd;border-radius:10px;padding:8px;min-width:0';
+
+    let media;
+
+    if (item.type === 'video') {
+      media = document.createElement('video');
+      media.muted = true;
+      media.playsInline = true;
+      media.controls = true;
+    } else {
+      media = document.createElement('img');
+      media.alt = 'Hero banner';
+    }
+
+    media.src = item.url;
+    media.style.cssText =
+      'width:100%;height:110px;object-fit:cover;border-radius:6px';
+
+    const label = document.createElement('p');
+    label.textContent = item.type.toUpperCase() + ' ' + (index + 1);
+    label.style.cssText = 'font-size:12px;margin:6px 0';
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn light';
+    remove.textContent = 'REMOVE';
+    remove.style.width = '100%';
+
+    remove.addEventListener('click', () => {
+      removeSavedHeroBanner(index);
+    });
+
+    card.append(media, label, remove);
+    container.appendChild(card);
+  });
+}
+
+/* RENDER SELECTED FILES */
+
+function renderSelectedHeroBanners() {
+  const container = $('heroBannerSelectedPreview');
+  container.replaceChildren();
+
+  selectedHeroBannerFiles.forEach((file, index) => {
+    const card = document.createElement('div');
+    card.style.cssText =
+      'border:1px solid #ddd;border-radius:10px;padding:8px;min-width:0';
+
+    const url = heroBannerPreviewObjectURLs[index];
+    let media;
+
+    if (getHeroMediaType(file) === 'video') {
+      media = document.createElement('video');
+      media.muted = true;
+      media.playsInline = true;
+      media.controls = true;
+    } else {
+      media = document.createElement('img');
+      media.alt = file.name;
+    }
+
+    media.src = url;
+    media.style.cssText =
+      'width:100%;height:110px;object-fit:cover;border-radius:6px';
+
+    const label = document.createElement('p');
+    label.textContent = file.name;
+    label.style.cssText =
+      'font-size:11px;overflow-wrap:anywhere';
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn light';
+    remove.textContent = 'REMOVE';
+
+    remove.addEventListener('click', () => {
+      URL.revokeObjectURL(heroBannerPreviewObjectURLs[index]);
+      heroBannerPreviewObjectURLs.splice(index, 1);
+      selectedHeroBannerFiles.splice(index, 1);
+      renderSelectedHeroBanners();
+    });
+
+    card.append(media, label, remove);
+    container.appendChild(card);
+  });
+}
+
+/* LOAD SAVED BANNERS */
+
+async function loadHeroBanner() {
+  setHeroBannerMessage('Loading banners...', false);
+
+  try {
+    const { data, error } = await sb
+      .from('meat_site_settings')
+      .select('setting_key,setting_value')
+      .in('setting_key', ['hero_banner_urls', 'hero_image_url']);
+
+    if (error) throw error;
+
+    const multiRow = (data || []).find(
+      row => row.setting_key === 'hero_banner_urls'
+    );
+
+    const legacyRow = (data || []).find(
+      row => row.setting_key === 'hero_image_url'
+    );
+
+    savedHeroBanners = [];
+
+    if (multiRow?.setting_value) {
+      try {
+        const parsed = JSON.parse(multiRow.setting_value);
+
+        if (Array.isArray(parsed)) {
+          savedHeroBanners = parsed
+            .map(item => {
+              if (typeof item === 'string') {
+                return {
+                  url: item,
+                  type: 'image',
+                  path: null
+                };
+              }
+
+              return item;
+            })
+            .filter(item =>
+              item &&
+              item.url &&
+              ['image', 'video'].includes(item.type)
+            );
+        }
+      } catch (e) {
+        console.warn('Banner data parse error:', e);
+      }
+    }
+
+    if (!savedHeroBanners.length && legacyRow?.setting_value) {
+      savedHeroBanners = [{
+        url: legacyRow.setting_value,
+        type: 'image',
+        path: null
+      }];
+    }
+
+    renderSavedHeroBanners();
+
+    setHeroBannerMessage(
+      savedHeroBanners.length
+        ? 'Saved banners loaded successfully.'
+        : 'No banners uploaded yet.',
+      false
+    );
+
+  } catch (err) {
+    setHeroBannerMessage(
+      'Unable to load banners: ' + (err.message || err)
+    );
+  }
+}
+
+/* SELECT MULTIPLE IMAGES AND VIDEOS */
+
+$('heroBannerFiles').addEventListener('change', event => {
+  const files = Array.from(event.target.files || []);
+
+  if (!files.length) return;
+
+  const allowed = [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'video/mp4'
+  ];
+
+  for (const file of files) {
+    if (!allowed.includes(file.type)) {
+      setHeroBannerMessage(
+        'Only JPG, PNG, WEBP and MP4 files are allowed.'
+      );
+      event.target.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setHeroBannerMessage(
+        file.name + ' exceeds the 5 MB file limit.'
+      );
+      event.target.value = '';
+      return;
+    }
+  }
+
+  files.forEach(file => {
+    selectedHeroBannerFiles.push(file);
+    heroBannerPreviewObjectURLs.push(
+      URL.createObjectURL(file)
+    );
+  });
+
+  renderSelectedHeroBanners();
+
+  setHeroBannerMessage(
+    files.length + ' media file(s) selected. Press SAVE ALL BANNERS.',
+    false
+  );
+});
+
+/* SAVE ALL BANNERS */
+
+$('saveHeroBannersBtn').addEventListener('click', async () => {
+  if (!selectedHeroBannerFiles.length) {
+    setHeroBannerMessage('First choose images or videos.');
+    return;
+  }
+
+  const button = $('saveHeroBannersBtn');
+  button.disabled = true;
+  button.textContent = 'UPLOADING...';
+
+  try {
+    if (
+      !currentUser ||
+      currentUser.app_metadata?.role !== 'admin'
+    ) {
+      throw new Error('Admin login required.');
+    }
+
+    const uploadedItems = [];
+
+    for (const file of selectedHeroBannerFiles) {
+      const ext = ({
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'image/webp': 'webp',
+        'video/mp4': 'mp4'
+      })[file.type];
+
+      const path =
+        'site-banners/hero-' +
+        crypto.randomUUID() + '.' + ext;
+
+      const { data: uploaded, error: uploadError } =
+        await sb.storage
+          .from('products')
+          .upload(path, file, {
+            cacheControl: '3600',
+            upsert: false,
+            contentType: file.type
+          });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicData } = sb.storage
+        .from('products')
+        .getPublicUrl(uploaded.path);
+
+      if (!publicData?.publicUrl) {
+        throw new Error('Could not create public URL.');
+      }
+
+      uploadedItems.push({
+        url: publicData.publicUrl,
+        type: getHeroMediaType(file),
+        path: uploaded.path
+      });
+    }
+
+    const updatedBanners = [
+      ...savedHeroBanners,
+      ...uploadedItems
+    ];
+
+    const { error: saveError } = await sb
+      .from('meat_site_settings')
+      .upsert({
+        setting_key: 'hero_banner_urls',
+        setting_value: JSON.stringify(updatedBanners),
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'setting_key'
+      });
+
+    if (saveError) throw saveError;
+
+    savedHeroBanners = updatedBanners;
+
+    clearHeroBannerSelection();
+    renderSavedHeroBanners();
+
+    setHeroBannerMessage(
+      'All banners saved successfully!',
+      false
+    );
+
+  } catch (err) {
+    setHeroBannerMessage(
+      'Upload failed: ' + (err.message || err)
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = 'SAVE ALL BANNERS';
+  }
+});
+
+/* REMOVE INDIVIDUAL SAVED BANNER */
+
+async function removeSavedHeroBanner(index) {
+  const item = savedHeroBanners[index];
+
+  if (!item) return;
+
+  if (!confirm('Remove this banner?')) return;
+
+  try {
+    const updatedBanners = savedHeroBanners.filter(
+      (_, i) => i !== index
+    );
+
+    const { error } = await sb
+      .from('meat_site_settings')
+      .upsert({
+        setting_key: 'hero_banner_urls',
+        setting_value: JSON.stringify(updatedBanners),
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'setting_key'
+      });
+
+    if (error) throw error;
+
+    savedHeroBanners = updatedBanners;
+
+    renderSavedHeroBanners();
+
+    if (item.path) {
+      const { error: deleteError } = await sb.storage
+        .from('products')
+        .remove([item.path]);
+
+      if (deleteError) {
+        console.warn('Storage cleanup failed:', deleteError);
+      }
+    }
+
+    setHeroBannerMessage('Banner removed successfully.', false);
+
+  } catch (err) {
+    setHeroBannerMessage(
+      'Unable to remove banner: ' + (err.message || err)
+    );
+  }
+}
+
+
+/* =========================================
+   START APPLICATION
+========================================= */
+
+checkSession();
+
+</script>
+
+<style id="tap">
+.tap-ring{position:fixed;pointer-events:none;z-index:200;border:2px solid #ff762c;box-shadow:0 0 18px #ff762c99}
+.tap-dot{position:fixed;pointer-events:none;z-index:201;width:7px;height:7px;margin:-3px;border-radius:50%;background:#d9ad62}
+button:active{scale:.95}
+</style>
+<script id="tapjs">
+(()=>{
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const SEL='button,summary,a,.product-card,.category-card,.why-item,.how-step,.hero-point,.stat';
+const add=(cls,css,frames,ms)=>{const d=document.createElement('i');d.className=cls;Object.assign(d.style,css);(document.querySelector('dialog[open]')||document.body).append(d);d.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>d.remove()};
+document.addEventListener('click',e=>{
+ const el=e.target.closest(SEL);if(!el||el.disabled)return;
+ const key=el.getAttribute('onclick'),x=e.clientX,y=e.clientY;
+ if(x||y)for(let i=0;i<8;i++){const a=i*Math.PI/4;add('tap-dot',{left:x+'px',top:y+'px'},[{translate:'0 0',opacity:1},{translate:`${Math.cos(a)*34}px ${Math.sin(a)*34}px`,opacity:0,scale:.3}],520)}
+ setTimeout(()=>{
+  // if the page redrew the button, find its new copy
+  const t=el.isConnected?el:key&&document.querySelector(`[onclick="${CSS.escape(key)}"]`);
+  if(!t||!t.getClientRects().length)return;
+  t.animate([{scale:1},{scale:.9},{scale:1.07},{scale:1}],{duration:420,easing:'ease-out'});
+  const r=t.getBoundingClientRect();
+  add('tap-ring',{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(t).borderRadius},[{opacity:1,scale:1},{opacity:0,scale:1.12}],500);
+ },0);
+},true);
+})();
+</script>
+</body>
+</html>
