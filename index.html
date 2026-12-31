@@ -429,6 +429,13 @@ header{position:sticky;top:0;z-index:30;background:rgba(13,21,13,.97);color:whit
  .primary-btn{padding:12px 20px;font-size:12px}
  .hero-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding:13px 18px}
 }
+
+<style>
+#recipes{padding-bottom:18px!important}
+#why{padding-bottom:0!important}
+.journey{margin-top:36px!important}
+</style>
+  
   </style>
 <style id="fx">
 body{background:radial-gradient(600px at 8% 25%,#ffc49a80,transparent),radial-gradient(700px at 95% 60%,#f15a0a33,transparent),radial-gradient(600px at 20% 90%,#a9c48f55,transparent),var(--cream);background-attachment:fixed}
@@ -737,9 +744,9 @@ body:has(#cartBar:not([hidden])) .px-live{display:none}
  </div>
 </section>
 
-<section class="journey"><div class="j-head"><small>THE MORNING STORY</small><h2>From our kitchen<br>to yours.</h2></div><article class="j-card" style="--n:0"><b>01</b><div><h3>Choose your cuts</h3><p>Pick chicken or mutton and set the quantity. Order between 6 AM and 11 PM.</p></div></article><article class="j-card" style="--n:1"><b>02</b><div><h3>Tell us where</h3><p>Add your Pallavaram address with pincode 600043.</p></div></article><article class="j-card" style="--n:2"><b>03</b><div><h3>Packed with care</h3><p>Your meat is cut, cleaned and packed hygienically.</p></div></article><article class="j-card" style="--n:3"><b>04</b><div><h3>Good morning</h3><p>Delivery reaches you the next day, 6–9 AM. Pay by cash or UPI.</p></div></article></section>
+<section class="journey"><div class="j-head"><small>THE MORNING STORY</small><h2>From our kitchen<br>to yours.</h2></div><article class="j-card" style="--n:0"><b>01</b><div><h3>Choose your cuts</h3><p>Pick chicken or mutton and set the quantity. Order between 6 AM and 11 PM.</p></div></article><article class="j-card" style="--n:1"><b>02</b><div><h3>Tell us where</h3><p>Add your address and pincode (Pallavaram and nearby).</p></div></article><article class="j-card" style="--n:2"><b>03</b><div><h3>Packed with care</h3><p>Your meat is cut, cleaned and packed hygienically.</p></div></article><article class="j-card" style="--n:3"><b>04</b><div><h3>Good morning</h3><p>Delivery reaches you the next day, 6–9 AM. Pay by cash or UPI.</p></div></article></section>
 
-<section class="section" id="preorder"><div class="section-title"><h2>Pre-order, simple-ah</h2></div><div class="px-faq"><details><summary>Eppo order pannanum?</summary><p>Daily morning 6 AM muthal night 11 PM varai.</p></details><details><summary>Delivery eppo?</summary><p>Order panna maru naal, morning 6–9 AM.</p></details><details><summary>Enga delivery pannuveenga?</summary><p>Pallavaram (600043) mattum.</p></details><details><summary>Payment eppadi?</summary><p>Cash on Delivery or UPI.</p></details></div></section>
+<section class="section" id="preorder"><div class="section-title"><h2>Pre-order, simple-ah</h2></div><div class="px-faq"><details><summary>Eppo order pannanum?</summary><p>Daily morning 6 AM muthal night 11 PM varai.</p></details><details><summary>Delivery eppo?</summary><p>Order panna maru naal, morning 6–9 AM.</p></details><details><summary>Enga delivery pannuveenga?</summary><p>Pallavaram, Tirusulam, Pammal, Chromepet, Nagalkeni, Old Pallavaram, Pozhichalur. Pincode: 600043, 600044, 600074, 600075, 600117.</p></details><details><summary>Payment eppadi?</summary><p>Cash on Delivery or UPI.</p></details></div></section>
 
 </main>
 
@@ -854,7 +861,7 @@ body:has(#cartBar:not([hidden])) .px-live{display:none}
   <div class="success-next">
    <strong>🚚 What's Next?</strong>
    <br>
-   Your order will be delivered on <b id="successWhen"></b>, 6–9 AM, in Pallavaram.
+   Your order will be delivered on <b id="successWhen"></b>, 6–9 AM.
   </div>
 
   <button class="success-continue"
@@ -1633,14 +1640,14 @@ const first=new MutationObserver(()=>{if(!grid.querySelector('.product-card'))re
   <li><b>Order time</b><span>6 AM – 11 PM</span></li>
   <li><b>Delivery</b><span id="pxDate">Next day</span></li>
   <li><b>Slot</b><span>6–9 AM</span></li>
-  <li><b>Area</b><span>Pallavaram only</span></li>
+  <li><b>Area</b><span>Pallavaram &amp; nearby</span></li>
  </ul>
  <form method="dialog"><button class="primary-btn">Start pre-order</button></form>
 </dialog>
 <script id="pxjs">
 (()=>{
 // Delivery area: add more pincodes here if needed
-const PINCODES=['600043'], OPEN=6, CLOSE=23;
+const PINCODES=['600043','600075','600044','600117','600074'], OPEN=6, CLOSE=23;
 const ist=(d,o)=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',...o}).format(d);
 const isOpen=()=>{const h=Number(ist(new Date(),{hour:'2-digit',hourCycle:'h23'}));return h>=OPEN&&h<CLOSE};
 const nextDay=()=>ist(new Date(Date.now()+864e5),{weekday:'short',day:'numeric',month:'short'});
@@ -1651,16 +1658,16 @@ function tick(){
  document.getElementById('pxStatus').textContent=open?'Pre-order open till 11 PM':'Closed. Opens 6 AM';
  document.querySelector('.px-live').classList.toggle('off',!open);
  document.getElementById('pxDate').textContent=nextDay();
- slot.textContent='Delivery 6–9 AM · Pallavaram only';
+ slot.textContent='Delivery 6–9 AM · Pallavaram & nearby';
 }
 tick();setInterval(tick,30000);
-const loc=document.querySelector('.location');if(loc)loc.textContent='📍 Pallavaram';
+const loc=document.querySelector('.location');if(loc)loc.textContent='📍 Pallavaram & nearby';
 // Runs before the existing submitOrder and blocks only invalid pre-orders
 document.addEventListener('submit',e=>{
  if(e.target.id!=='checkoutForm')return;
  let msg='';
  if(!isOpen())msg='Pre-order time: 6 AM - 11 PM. Please order after 6 AM.';
- else if(!PINCODES.includes(e.target.elements.pincode.value.trim()))msg='Sorry, we deliver only in Pallavaram ('+PINCODES.join(', ')+').';
+ else if(!PINCODES.includes(e.target.elements.pincode.value.trim()))msg='Sorry, we deliver only in Pallavaram, Tirusulam, Pammal, Chromepet, Nagalkeni, Old Pallavaram, Pozhichalur ('+PINCODES.join(', ')+').';
  if(msg){e.preventDefault();e.stopImmediatePropagation();alert(msg)}
 },true);
 const q=document.getElementById('pxSearch'),grid=document.getElementById('productGrid');

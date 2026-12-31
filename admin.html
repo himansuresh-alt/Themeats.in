@@ -570,7 +570,41 @@ const $ = id => document.getElementById(id);
 
 /* PRE-ORDER: delivery = next day (IST), 7-10 AM */
 const istDate = ms => new Date(ms).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
-const deliveryDate = o => o.created_at ? istDate(Date.parse(o.created_at) + 864e5) : '';
+const HANDLING_FEE = 29;
+const chosenDate = o => (String(o.address || '').match(/Delivery: (\d{4}-\d{2}-\d{2})/) || [])[1];
+const cleanAddress = o => String(o.address || '').split(' | ')[0];
+const orderNote = o => (String(o.address || '').match(/\| Note: (.*)$/) || [])[1] || '';
+const mapLink = o => (String(o.address || '').match(/https:\/\/maps\.google\.com\/\?q=-?[\d.]+,-?[\d.]+/) || [])[0]
+ || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cleanAddress(o) + ' ' + (o.pincode || ''));
+const pinned = o => /Map: https:/.test(o.address || '');
+const slotText = o => chosenDate(o) ? '6–9 AM' : '7–10 AM';
+const mapButton = o => `<a class="mapbtn" href="${safe(mapLink(o))}" target="_blank" rel="noopener">📍 ${pinned(o) ? 'Open map pin' : 'Search address'}</a>`;
+const shareButton = o => `<button type="button" class="wabtn" onclick="shareOrder('${safe(o.id)}')">Send to delivery</button>`;
+async function shareOrder(id) {
+ const o = allOrders.find(x => String(x.id) === String(id));
+ if (!o) return;
+ const win = window.open('', '_blank');
+ const {data,error} = await sb.from('meat_order_items').select('*').eq('order_id', o.id);
+ if (error) { if (win) win.close(); return alert('Could not load items: ' + error.message); }
+ const fee = chosenDate(o) ? HANDLING_FEE : 0;
+ const text = [
+  `*Delivery order #${String(o.id).slice(0,8)}*`,
+  `Date: ${deliveryDate(o)}, ${slotText(o)}`,
+  `Name: ${o.customer_name}`,
+  `Phone: ${o.phone}`,
+  `Address: ${cleanAddress(o)}, ${o.pincode}`,
+  `${pinned(o) ? 'Map pin' : 'Map search'}: ${mapLink(o)}`,
+  orderNote(o) && `Note: ${orderNote(o)}`,
+  '',
+  ...data.map(i => `• ${i.product_name} - ${i.unit} × ${i.quantity}`),
+  '',
+  `Payment: ${o.payment_method}`,
+  fee ? `Items ${money(o.subtotal)} + handling ${money(fee)} = ${money(Number(o.subtotal) + fee)}` : `Amount: ${money(o.subtotal)}`
+ ].filter(x => x !== '' ? Boolean(x) : true).join('\n');
+ const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+ if (win) win.location.href = url; else location.href = url;
+}
+const deliveryDate = o => chosenDate(o) ? chosenDate(o) : o.created_at ? istDate(Date.parse(o.created_at) + 864e5) : '';
 
 const money = value =>
  '₹' + Number(value || 0).toLocaleString('en-IN', {
@@ -1297,10 +1331,10 @@ function renderOrders() {
    <tr>
     <td><strong>#${safe(String(o.id).slice(0,8))}</strong></td>
     <td>${safe(o.customer_name)}</td>
-    <td>${safe(o.phone)}</td>
+    <td><a href="tel:${safe(o.phone)}">${safe(o.phone)}</a></td>
     <td>
-     ${safe(o.address)}<br>
-     <small>${safe(o.pincode)}</small>
+     ${safe(cleanAddress(o))}<br>
+     <small>${safe(o.pincode)}</small><br>${mapButton(o)}
     </td>
     <td>${safe(o.payment_method)}</td>
     <td><strong>${money(o.subtotal)}</strong></td>
@@ -1316,11 +1350,12 @@ function renderOrders() {
      </select>
     </td>
     <td>${o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : ''}</td>
-    <td><strong>${deliveryDate(o)}</strong><br><small>7–10 AM</small></td>
+    <td><strong>${deliveryDate(o)}</strong><br><small>${slotText(o)}</small></td>
     <td>
      <button class="btn light" onclick="viewOrder('${safe(o.id)}')">
       Details
      </button>
+     ${shareButton(o)}
     </td>
    </tr>
   `).join('')
@@ -1381,10 +1416,12 @@ async function viewOrder(id) {
  $('orderDetailContent').innerHTML = `
   <p><b>Order ID:</b> ${safe(order.id)}</p>
   <p><b>Customer:</b> ${safe(order.customer_name)}</p>
-  <p><b>Phone:</b> ${safe(order.phone)}</p>
-  <p><b>Address:</b> ${safe(order.address)}, ${safe(order.pincode)}</p>
+  <p><b>Phone:</b> <a href="tel:${safe(order.phone)}">${safe(order.phone)}</a></p>
+  <p><b>Address:</b> ${safe(cleanAddress(order))}, ${safe(order.pincode)}</p>
+  ${orderNote(order) ? `<p><b>Note:</b> ${safe(orderNote(order))}</p>` : ''}
+  <div class="quick">${mapButton(order)}${shareButton(order)}</div>
   <p><b>Payment:</b> ${safe(order.payment_method)}</p>
-  <p><b>Delivery:</b> ${deliveryDate(order)}, 7–10 AM</p>
+  <p><b>Delivery:</b> ${deliveryDate(order)}, ${slotText(order)}</p>
   <p><b>Subtotal:</b> ${money(order.subtotal)}</p>
   <p><b>Status:</b> ${safe(order.status || 'pending')}</p>
   <hr>
@@ -2023,5 +2060,40 @@ $('recForm').addEventListener('submit',async e => {
  if (!error) { e.target.reset(); loadRecipes(); }
 });
 </script>
+<style id="redesign">
+body{background:#f7f3ee;font-size:15px}
+.stat,.panel,.recbox,.recrow{border-radius:16px;border:1px solid #ece3d8;box-shadow:0 4px 14px #10180f0d}
+.stat small{font-size:11px;font-weight:700}
+.btn,.wabtn,.mapbtn,.navbtn{min-height:42px}
+.btn{font-size:13px}
+input,select,textarea{font-size:16px}
+.mapbtn,.wabtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:9px 14px;font-weight:800;font-size:13px;text-decoration:none;color:#fff;background:#1d5137;margin-top:6px}
+.wabtn{background:#128c4a;cursor:pointer}
+.quick{display:flex;gap:8px;margin:12px 0}.quick>*{flex:1}
+@media(max-width:700px){
+ .sidebar{position:sticky;top:0;z-index:20;width:100%;height:auto;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:8px;bottom:auto}
+ .sidebar .brand,.side-label{display:none}
+ .side-bottom{position:static;display:flex;gap:6px;margin:0;padding:0;border:0}
+ .sidebar .navbtn{flex:none;width:auto;margin:0;display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;padding:8px 12px}
+ .sidebar .navbtn .txt,.sidebar .side-bottom .txt{display:inline}
+ .main{margin-left:0;padding:14px 12px}
+ .top h1{font-size:22px}
+ .stats{grid-template-columns:1fr 1fr;gap:10px}
+ table:has(#orderRows){min-width:0;display:block}
+ table:has(#orderRows) thead{display:none}
+ #orderRows,#orderRows tr,#orderRows td{display:block;width:100%}
+ #orderRows tr{background:#fff;border:1px solid #ece3d8;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 4px 14px #10180f0d}
+ #orderRows td{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border:0;padding:6px 0;text-align:right;overflow-wrap:anywhere}
+ #orderRows td::before{font-weight:700;color:#77766f;font-size:12px;text-align:left}
+ #orderRows td:nth-child(1)::before{content:"Order"}#orderRows td:nth-child(2)::before{content:"Customer"}#orderRows td:nth-child(3)::before{content:"Phone"}#orderRows td:nth-child(4)::before{content:"Address"}#orderRows td:nth-child(5)::before{content:"Payment"}#orderRows td:nth-child(6)::before{content:"Total"}#orderRows td:nth-child(7)::before{content:"Status"}#orderRows td:nth-child(8)::before{content:"Ordered"}#orderRows td:nth-child(9)::before{content:"Deliver on"}
+ #orderRows td:nth-child(4){display:block;text-align:left;font-size:14px;line-height:1.5}
+ #orderRows td:nth-child(4)::before{display:block}
+ #orderRows td:nth-child(4) .mapbtn{width:100%}
+ #orderRows td:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #orderRows td:last-child>*{margin:0}
+ #orderRows td.empty{display:block;text-align:center}
+ #orderRows td.empty::before{content:none}
+}
+</style>
 </body>
 </html>
