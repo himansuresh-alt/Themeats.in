@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>const LITE=matchMedia("(pointer:coarse)").matches;if(LITE)document.documentElement.classList.add("lite");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10180f">
@@ -656,15 +657,19 @@ body:has(#cartBar:not([hidden])) .px-live{display:none}
 #recipeList b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:7px 2px 0;font-size:12px;font-weight:600;line-height:1.35}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
-
-  <style>
-@media (max-width:900px){
- *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-attachment:scroll!important}
- header{background:#0d150d!important}
- .lux::after,.hero h1 em .fxw{animation:none!important}
- .product-card,.why-item{box-shadow:0 2px 8px #0000000d!important;will-change:auto!important}
-}
-  </style>
+<style id="smooth">
+.lite,html.lite{scroll-behavior:auto}
+.lite *,.lite *::before,.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-attachment:scroll!important;will-change:auto!important}
+.lite body{background:var(--cream)!important}
+.lite header{background:#0d150d!important}
+.lite .lux::after,.lite .hero h1 em .fxw{animation:none!important}
+.lite .fx-hide{opacity:1!important;transform:none!important}
+.lite .product-card,.lite .why-item{box-shadow:0 2px 8px #0000000d!important}
+.lite #luxStage{touch-action:pan-y}
+#recipes{padding-bottom:18px!important}
+#why{padding-bottom:0!important}
+.journey{margin-top:36px!important}
+</style>
 </head>
 <body>
 
@@ -893,7 +898,7 @@ const wrap=d=>{const n=cards.length;return((d+n/2)%n+n)%n-n/2};
 function frame(t){
  const n=cards.length;if(!n){raf=0;return}
  const dt=Math.min(t-last||16,50);last=t;
- const goal=base+drag+(still?0:scrollY/130);
+ const goal=base+drag+(still||LITE?0:scrollY/130);
  pos+=(goal-pos)*(still?1:1-Math.exp(-dt/130));
  cards.forEach((c,i)=>{
   const d=wrap(i-pos),a=Math.abs(d),k=Math.max(-1,Math.min(1,d));
@@ -925,7 +930,7 @@ const end=e=>{
  drag=0;startX=null;held=Date.now();go();
 };
 addEventListener('pointerup',end);addEventListener('pointercancel',end);
-addEventListener('scroll',()=>{if(hero.getBoundingClientRect().bottom>0)go()},{passive:true});
+if(!LITE)addEventListener('scroll',()=>{if(hero.getBoundingClientRect().bottom>0)go()},{passive:true});
 setInterval(()=>{if(!still&&startX===null&&!document.hidden&&Date.now()-held>2500&&scrollY<hero.offsetHeight){base++;held=Date.now();go()}},500);
 // real countdown to the 11 PM order close (IST)
 function clock(){
@@ -1629,7 +1634,7 @@ const bar=document.createElement('div');bar.id='fxbar';document.body.append(bar)
 const stage=document.querySelector('.fx-stage');
 addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m?scrollY/m:0})`},{passive:true});
 if(still)return;
-document.addEventListener('pointermove',e=>{const c=e.target.closest('.product-card,.why-item,.how-step');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--ty',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--tx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});
+if(!LITE)document.addEventListener('pointermove',e=>{const c=e.target.closest('.product-card,.why-item,.how-step');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--ty',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--tx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.primary-btn,.add-btn,.checkout-btn');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement('i');s.className='fx-rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600)});
 document.querySelectorAll('.cartcount').forEach(c=>{let last=c.textContent;new MutationObserver(()=>{if(c.textContent===last)return;last=c.textContent;c.classList.remove('fx-pop');void c.offsetWidth;c.classList.add('fx-pop')}).observe(c,{childList:true,characterData:true,subtree:true})});
 if(!('IntersectionObserver' in window))return;
@@ -1738,7 +1743,7 @@ const draw=()=>{
  head.style.setProperty('--spin',y*.9+'deg');
  head.style.setProperty('--shine',(max>0?y/max*100:0)+'%');
 };
-addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(draw)}},{passive:true});
+if(!LITE)addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(draw)}},{passive:true});
 draw();
 })();
 </script>
