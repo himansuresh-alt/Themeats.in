@@ -211,6 +211,7 @@ td strong{font-size:12px}
   <button class="navbtn" data-page="banner">
    ▧ <span class="txt">Hero Banner</span>
   </button>
+  <button class="navbtn" data-page="recipes">▶ <span class="txt">Recipe Videos</span></button>
 
   <div class="side-bottom">
    <button class="navbtn" id="refreshBtn">↻ <span class="txt">Refresh data</span></button>
@@ -274,6 +275,9 @@ td strong{font-size:12px}
       <option value="">All categories</option>
       <option>Chicken</option>
       <option>Mutton</option>
+      <option>Natu Kozhi</option>
+      <option>Fish</option>
+      <option>Prawns</option>
      </select>
     </div>
 
@@ -398,6 +402,15 @@ td strong{font-size:12px}
 </section>
 
 
+ <section id="page-recipes" class="hidden">
+  <form id="recForm" class="recbox">
+   <input id="recTitle" placeholder="Chicken Biriyani Recipe" maxlength="100" required>
+   <input id="recUrl" placeholder="Paste YouTube link" required>
+   <button type="submit">Save video</button>
+   <div id="recMsg" role="status"></div>
+  </form>
+  <div id="recList"></div>
+</section>
  </main>
 </div>
 
@@ -425,6 +438,9 @@ td strong{font-size:12px}
      <select id="pCategory" required>
       <option value="Chicken">Chicken</option>
       <option value="Mutton">Mutton</option>
+      <option value="Natu Kozhi">Natu Kozhi</option>
+      <option value="Fish">Fish</option>
+      <option value="Prawns">Prawns</option>
      </select>
     </div>
 
@@ -849,7 +865,7 @@ $('logoutBtn').addEventListener('click',logout);
 ========================================= */
 
 function showPage(page) {
- ['overview','products','orders','banner'].forEach(name => {
+ ['overview','products','orders','banner','recipes'].forEach(name => {
   $('page-'+name).classList.toggle('hidden',name !== page);
  });
 
@@ -860,11 +876,14 @@ function showPage(page) {
  $('pageTitle').textContent =
   page === 'banner'
    ? 'Hero Banner'
+   : page === 'recipes'
+   ? 'Recipe Videos'
    : page.charAt(0).toUpperCase() + page.slice(1);
 
  if (page === 'products') renderProducts();
  if (page === 'orders') renderOrders();
  if (page === 'banner') loadHeroBanner();
+ if (page === 'recipes') loadRecipes();
 }
 
 document.querySelectorAll('.navbtn[data-page]').forEach(btn => {
@@ -1964,6 +1983,45 @@ document.addEventListener('click',e=>{
  },0);
 },true);
 })();
+</script>
+<style>
+.recbox,.recrow{background:#fff;color:#171b15;border:1px solid #e5ddd2;border-radius:14px;padding:14px;margin-bottom:12px}
+.recbox input{width:100%;box-sizing:border-box;padding:12px;margin-bottom:8px;border:1px solid #ddd;border-radius:10px}
+.recbox button,.recrow button{border:0;border-radius:10px;padding:11px 16px;background:#f15a0a;color:#fff;font-weight:800}
+.recrow{display:flex;gap:12px;align-items:center}
+.recrow img{width:96px;border-radius:8px}
+.recrow b{flex:1;min-width:0;overflow-wrap:anywhere}
+</style>
+<script>
+async function loadRecipes() {
+ const list = $('recList');
+ const {data,error} = await sb.from('recipe_videos').select('*').order('created_at',{ascending:false});
+ if (error) { list.textContent = 'Error: ' + error.message; return; }
+ list.innerHTML = '';
+ data.forEach(r => {
+  const row = document.createElement('div');
+  row.className = 'recrow';
+  row.innerHTML = '<img alt=""><b></b><button type="button">Delete</button>';
+  row.querySelector('img').src = 'https://i.ytimg.com/vi/' + encodeURIComponent(r.youtube_id) + '/mqdefault.jpg';
+  row.querySelector('b').textContent = r.title;
+  row.querySelector('button').onclick = async () => {
+   if (!confirm('Delete this video?')) return;
+   const res = await sb.from('recipe_videos').delete().eq('id',r.id);
+   if (res.error) alert(res.error.message);
+   loadRecipes();
+  };
+  list.append(row);
+ });
+}
+$('recForm').addEventListener('submit',async e => {
+ e.preventDefault();
+ const msg = $('recMsg');
+ const id = ($('recUrl').value.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
+ if (!id) { msg.textContent = 'That is not a YouTube video link.'; return; }
+ const {error} = await sb.from('recipe_videos').insert({title:$('recTitle').value.trim(), youtube_id:id});
+ msg.textContent = error ? 'Error: ' + error.message : 'Video saved.';
+ if (!error) { e.target.reset(); loadRecipes(); }
+});
 </script>
 </body>
 </html>

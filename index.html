@@ -536,6 +536,119 @@ body{padding-bottom:80px}}
 .j-card p{margin:0;line-height:1.7;font-size:14px;color:#e9e3d5}
 @media(max-width:600px){.j-card{gap:16px;padding:24px 20px;top:calc(92px + var(--n)*14px)}}
 </style>
+<style id="v2">
+body{background:transparent}html{background:var(--cream)}
+.add-btn,.step{width:100%;min-height:38px;border-radius:25px}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--orange);color:#fff;font-size:12px;font-weight:900}
+.step button{width:40px;height:38px;border:0;background:none;color:#fff;font-size:21px}
+#cartBar{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:520px;margin:auto;z-index:25;display:flex;justify-content:space-between;padding:15px 20px;border:0;border-radius:16px;background:#10180f;color:#fff;font-weight:800;box-shadow:0 10px 26px #0005}
+#cartBar[hidden]{display:none}
+.bill{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.pin{width:100%;padding:12px;border-radius:12px;border:1.5px dashed var(--orange);background:#fff5e9;color:#a83c00;font-weight:800}
+.slotpick{display:flex;gap:8px;align-items:center;padding:12px;border:1.5px solid var(--orange);border-radius:12px;font-weight:800}
+.slotpick input{width:auto}
+#pinMsg{font-size:12px;margin-top:6px}
+</style>
+<style id="v3">
+#checkoutModal{z-index:60;padding:0}
+#checkoutModal .modal-box{width:100%;max-width:560px;height:100%;max-height:100%;overflow:auto;border-radius:0;margin:auto;background:#f4efe9;padding:0 14px 30px}
+#checkoutModal .modal-head{position:sticky;top:0;background:#f4efe9;z-index:2;justify-content:flex-start;gap:14px;padding:12px 0}
+.card{background:#fff;border:1px solid #eadfd3;border-radius:18px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 12px;font-size:14px;color:#1d5137}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.row .step{width:130px;flex-shrink:0;background:#8a1f2b}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:11px}
+#cal button{min-height:52px;border:1px solid #ddd5cb;border-radius:12px;background:#fff;padding:2px;font-size:10px;color:#171b15}
+#cal button b{display:block;font-size:16px}
+#cal button[aria-pressed=true]{background:#1d5137;color:#fff;border-color:#1d5137}
+#cal button:disabled{opacity:.4}
+.slotpick{justify-content:center;background:#eaf2ec;border-color:#1d5137;margin-top:8px}
+.pin{background:#8a1f2b;color:#fff;border:0;padding:15px}
+#cartBar{align-items:center;text-align:left;padding:10px 10px 10px 18px}
+#cartBar b{background:#8a1f2b;padding:12px 18px;border-radius:12px}
+#cartBar small{display:block;font-weight:500;opacity:.8}
+</style>
+<style id="v4">
+body{padding-bottom:0!important}
+#cartBar{bottom:calc(12px + env(safe-area-inset-bottom))}
+body:has(#cartBar:not([hidden])){padding-bottom:90px!important}
+body:has(#cartBar:not([hidden])) .px-live{display:none}
+</style>
+<style id="v5">
+.navright .iconbtn[onclick="openCart()"]{display:none}
+.px-slot{display:none}
+.bulkwrap{max-width:1320px;margin:auto;padding:14px 4% 0}
+.bulk{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0;border-radius:18px;padding:16px;background:#1d5137;color:#fff}
+.bulk b{display:block;font-size:17px}.bulk small{opacity:.85}
+.bulk em{font-style:normal;font-weight:800;background:#ffd36b;color:#171b15;padding:10px 14px;border-radius:12px;white-space:nowrap}
+.catbar{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.catbar button{flex:none;border:1px solid #e6ddd2;background:#fff;color:#171b15;border-radius:30px;padding:10px 16px;font-weight:800}
+.catbar button[aria-pressed=true]{background:#171b15;color:#fff}
+#checkoutModal .modal-head .close-btn{width:auto;height:auto;white-space:nowrap;border-radius:30px;padding:8px 16px;font-size:14px}
+.step{white-space:nowrap}
+.row .step{width:165px}
+#bulkDlg{border:0;border-radius:18px;width:min(94vw,440px);padding:18px}
+#bulkDlg input,#bulkDlg textarea{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #ddd5cb;border-radius:12px}
+#bulkDlg button{width:100%;margin-top:6px}
+#bulkErr{color:#8a1f2b;font-weight:800}
+</style>
+<style id="v9">
+.catbar{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;border-bottom:1px solid #eee2d5}
+.catbar::-webkit-scrollbar{display:none}
+.catbar button{flex:1 0 auto;min-width:84px;padding:8px 14px 10px;border:0;border-bottom:3px solid transparent;background:none;color:#77766f;text-align:center}
+.catbar b{display:block;font:700 15px "DM Sans",sans-serif;white-space:nowrap}
+.catbar small{display:block;font-size:10px}
+.catbar button[aria-pressed=true]{color:#f15a0a;border-bottom-color:#f15a0a}
+#pxSearch[hidden]{display:none!important}
+.soon{grid-column:1/-1;text-align:center;padding:48px 18px;border-radius:22px;background:#10180f;color:#fff}
+.soon b{display:block;font-size:18px}
+.soon span{display:block;font:800 36px/1.2 "Playfair Display",serif;color:#ff762c;margin:8px 0}
+.soon button{border:0;border-radius:30px;background:#f15a0a;color:#fff;font-weight:800;padding:12px 22px}
+#productGrid{align-items:stretch}
+#productGrid .product-card{display:flex;flex-direction:column}
+#productGrid .product-card[hidden]{display:none}
+#productGrid .product-info{flex:1;display:flex;flex-direction:column}
+#productGrid .product-info h3{font-size:15px;font-weight:800;line-height:1.3}
+#productGrid .product-info p{font-weight:400;line-height:1.5}
+#productGrid .product-price{margin:auto 0 0;padding:10px 0;font-size:18px}
+#productGrid .add-btn,#productGrid .step{width:100%;height:42px;min-height:42px;border-radius:12px;font-size:13px}
+#productGrid .step{background:#10180f}
+#bulkDlg form{position:relative}
+#bulkDlg h2{font-size:19px;padding-right:40px;margin-top:4px}
+#bulkDlg .x{position:absolute;top:-4px;right:-4px;width:32px;height:32px;margin:0;padding:0;border:0;border-radius:50%;background:#f3ece3;font-size:20px;line-height:1}
+#checkoutModal .modal-box{background:#fff5e9}
+#checkoutModal .modal-head{background:#fff5e9}
+#checkoutModal .modal-head h2{font:800 20px "DM Sans",sans-serif;margin:0}
+#checkoutModal .modal-head .close-btn{background:#fff;border:1px solid #eee2d5;font-weight:700}
+#checkoutModal .card{border-color:#eee2d5;box-shadow:0 6px 16px #4c30100a}
+#checkoutModal .card h3{color:#171b15;font-size:16px;font-weight:800;padding-bottom:10px;border-bottom:1px solid #eee2d5}
+#checkoutModal label{font-weight:700;font-size:13px}
+#checkoutModal input,#checkoutModal textarea,#checkoutModal select{font-weight:400}
+#checkoutModal .row span{font-weight:400}
+#checkoutModal #coItems .row>span:first-child{font-weight:700}
+#checkoutModal .row .step{background:#10180f}
+#cal button[aria-pressed=true]{background:#f15a0a;border-color:#f15a0a}
+.slotpick{background:#fff1e6;border-color:#f15a0a}
+.slotpick input{accent-color:#f15a0a}
+.pin,#cartBar b{background:#f15a0a}
+#checkoutModal .checkout-btn{background:#f15a0a;border-radius:14px;padding:16px;font-weight:800}
+</style>
+<style id="v10">
+.px-live{position:static!important;width:max-content;margin:10px auto 0;font-size:11px;padding:6px 12px;display:flex!important}
+.section#recipes{padding:8px 4% 4px}
+#recipes .rbox{background:#10180f;border:1px solid #d9ad6288;border-radius:20px;padding:14px 0 10px}
+#recipes .section-title{margin:0 14px 10px;display:flex;justify-content:space-between;align-items:baseline}
+#recipes h2{margin:0;color:#ffe2a6;font:700 24px/1.1 "Cormorant Garamond",serif;letter-spacing:.3px}
+#recipes .section-title span{color:#f8f1e4;opacity:.6;font-size:11px}
+#recipeList{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;padding:0 14px 4px;scrollbar-width:none}
+#recipeList::-webkit-scrollbar{display:none}
+#recipeList a{flex:0 0 138px;scroll-snap-align:start;color:#f8f1e4}
+#recipeList .thumb{display:block;position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid #d9ad6266}
+#recipeList img{width:100%;height:100%;object-fit:cover}
+#recipeList .thumb::after{content:"▶";position:absolute;right:7px;bottom:7px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f15a0a;color:#fff;font-size:11px}
+#recipeList b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:7px 2px 0;font-size:12px;font-weight:600;line-height:1.35}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -583,51 +696,26 @@ body{padding-bottom:80px}}
  <p class="lux-time" id="luxTime"></p>
 </section>
 
-<div class="fx-marquee" aria-hidden="true"><div><span>Fresh chicken</span><span>✦</span><span>Tender mutton</span><span>✦</span><span>Hygienic processing</span><span>✦</span><span>Pre-order today, delivery tomorrow 7–10 AM</span><span>✦</span></div><div><span>Fresh chicken</span><span>✦</span><span>Tender mutton</span><span>✦</span><span>Hygienic processing</span><span>✦</span><span>Pre-order today, delivery tomorrow 7–10 AM</span><span>✦</span></div></div>
+<div class="fx-marquee" aria-hidden="true"><div><span>Fresh chicken</span><span>✦</span><span>Tender mutton</span><span>✦</span><span>Hygienic processing</span><span>✦</span><span>Pre-order today, delivery tomorrow 6–9 AM</span><span>✦</span></div><div><span>Fresh chicken</span><span>✦</span><span>Tender mutton</span><span>✦</span><span>Hygienic processing</span><span>✦</span><span>Pre-order today, delivery tomorrow 6–9 AM</span><span>✦</span></div></div>
 
-<section class="section" id="categories">
- <div class="section-title">
-  <div class="kicker">FIND YOUR FAVOURITES</div>
-  <h2>What are we cooking today?</h2>
-  <div class="title-underline"></div>
- </div>
-
- <div class="category-grid">
-  <button class="category-card" onclick="filterProducts('Chicken')">
-   <img class="category-image" src="images/chicken.png" alt="Fresh Chicken">
-   <div class="category-copy">
-    <h3>Chicken</h3>
-    <p>Fresh chicken cuts</p>
-    <span class="round-arrow">›</span>
-   </div>
-  </button>
-
-  <button class="category-card" onclick="filterProducts('Mutton')">
-   <img class="category-image" src="images/mutton.png" alt="Fresh Mutton">
-   <div class="category-copy">
-    <h3>Mutton</h3>
-    <p>Tender mutton cuts</p>
-    <span class="round-arrow">›</span>
-   </div>
-  </button>
- </div>
-</section>
-
+<div id="liveSlot"></div>
+<div class="bulkwrap"><button type="button" class="bulk" onclick="openBulk()"><span><b>Bulk rate / wholesale</b><small>Function, hotel, mess, caterer, hostel</small></span><em>Ask rate</em></button></div>
 <section class="section" id="shop" style="padding-top:5px">
  <div class="product-head">
   <div>
    <div class="kicker">FRESH PICKS FOR YOU</div>
-   <h2 id="productHeading">Our Best Sellers</h2>
+   <h2 id="productHeading">Fresh Chicken</h2>
   </div>
-  <button class="viewall" onclick="filterProducts('All')">View All Products ›</button>
- </div>
+  </div>
 
  <input id="pxSearch" type="search" placeholder="Search cuts…" aria-label="Search products">
+ <div class="catbar" id="categories"><button type="button" data-cat="Chicken" aria-pressed="true" onclick="pickCat(this)"><b>Chicken</b><small>சிக்கன்</small></button><button type="button" data-cat="Mutton" aria-pressed="false" onclick="pickCat(this)"><b>Mutton</b><small>மட்டன்</small></button><button type="button" data-cat="Natu Kozhi" aria-pressed="false" onclick="pickCat(this)"><b>Natu Kozhi</b><small>நாட்டுக்கோழி</small></button><button type="button" data-cat="Fish" aria-pressed="false" onclick="pickCat(this)"><b>Fish</b><small>மீன்</small></button><button type="button" data-cat="Prawns" aria-pressed="false" onclick="pickCat(this)"><b>Prawns</b><small>இறால்</small></button></div>
  <div class="product-grid" id="productGrid">
   <p style="grid-column:1/-1;color:#777">Loading products...</p>
  </div>
 </section>
 
+<section class="section" id="recipes" hidden><div class="rbox"><div class="section-title"><h2>Recipe Videos</h2><span>Swipe</span></div><div id="recipeList"></div></div></section>
 <section class="section" id="why" style="padding-top:0">
  <div class="why">
   <div class="why-title">Why Choose<br>THE<span>MEATS.IN?</span></div>
@@ -645,13 +733,13 @@ body{padding-bottom:80px}}
   <div class="why-icon">❄️</div>
   Cold Chain<br>Packing
 </div>
-  <div class="why-item"><div class="why-icon">🚚</div>Morning<br>7–10 AM</div>
+  <div class="why-item"><div class="why-icon">🚚</div>Morning<br>6–9 AM</div>
  </div>
 </section>
 
-<section class="journey"><div class="j-head"><small>THE MORNING STORY</small><h2>From our kitchen<br>to yours.</h2></div><article class="j-card" style="--n:0"><b>01</b><div><h3>Choose your cuts</h3><p>Pick chicken or mutton and set the quantity. Order between 6 AM and 11 PM.</p></div></article><article class="j-card" style="--n:1"><b>02</b><div><h3>Tell us where</h3><p>Add your Pallavaram address with pincode 600043.</p></div></article><article class="j-card" style="--n:2"><b>03</b><div><h3>Packed with care</h3><p>Your meat is cut, cleaned and packed hygienically.</p></div></article><article class="j-card" style="--n:3"><b>04</b><div><h3>Good morning</h3><p>Delivery reaches you the next day, 7–10 AM. Pay by cash or UPI.</p></div></article></section>
+<section class="journey"><div class="j-head"><small>THE MORNING STORY</small><h2>From our kitchen<br>to yours.</h2></div><article class="j-card" style="--n:0"><b>01</b><div><h3>Choose your cuts</h3><p>Pick chicken or mutton and set the quantity. Order between 6 AM and 11 PM.</p></div></article><article class="j-card" style="--n:1"><b>02</b><div><h3>Tell us where</h3><p>Add your Pallavaram address with pincode 600043.</p></div></article><article class="j-card" style="--n:2"><b>03</b><div><h3>Packed with care</h3><p>Your meat is cut, cleaned and packed hygienically.</p></div></article><article class="j-card" style="--n:3"><b>04</b><div><h3>Good morning</h3><p>Delivery reaches you the next day, 6–9 AM. Pay by cash or UPI.</p></div></article></section>
 
-<section class="section" id="preorder"><div class="section-title"><h2>Pre-order, simple-ah</h2></div><div class="px-faq"><details><summary>Eppo order pannanum?</summary><p>Daily morning 6 AM muthal night 11 PM varai.</p></details><details><summary>Delivery eppo?</summary><p>Order panna maru naal, morning 7–10 AM.</p></details><details><summary>Enga delivery pannuveenga?</summary><p>Pallavaram (600043) mattum.</p></details><details><summary>Payment eppadi?</summary><p>Cash on Delivery or UPI.</p></details></div></section>
+<section class="section" id="preorder"><div class="section-title"><h2>Pre-order, simple-ah</h2></div><div class="px-faq"><details><summary>Eppo order pannanum?</summary><p>Daily morning 6 AM muthal night 11 PM varai.</p></details><details><summary>Delivery eppo?</summary><p>Order panna maru naal, morning 6–9 AM.</p></details><details><summary>Enga delivery pannuveenga?</summary><p>Pallavaram (600043) mattum.</p></details><details><summary>Payment eppadi?</summary><p>Cash on Delivery or UPI.</p></details></div></section>
 
 </main>
 
@@ -693,46 +781,39 @@ body{padding-bottom:80px}}
 <div class="modal" id="checkoutModal">
  <div class="modal-box">
   <div class="modal-head">
-   <h2>Delivery Details</h2>
-   <button class="close-btn" onclick="closeCheckout()">×</button>
+   <button type="button" class="close-btn" onclick="closeCheckout()">‹ Shop</button><h2>Your cart</h2>
   </div>
 
-  <p>Enter your details to complete your order.</p>
+  
 
   <form id="checkoutForm">
-   <div class="field">
-    <label>Full Name</label>
-    <input name="customer_name" required placeholder="Your name">
-   </div>
-
-   <div class="field">
-    <label>Mobile Number</label>
-    <input name="phone" required type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile">
-   </div>
-
-   <div class="field">
+<div class="card"><h3>Items</h3><div id="coItems"></div></div>
+<div class="card"><h3>Delivery slot</h3><p id="dayText" style="font-weight:800"></p><div id="cal"></div><input type="hidden" name="delivery_date" id="dDate"><p style="font-weight:800;margin-bottom:0">Time</p><label class="slotpick"><input type="radio" name="delivery_slot" value="6-9 AM" checked> 6:00 – 9:00 AM</label></div>
+<div class="card"><h3>Delivery address</h3><button type="button" id="pinBtn" class="pin">Use my current location</button><input type="hidden" name="map_link"><div id="pinMsg" role="status"></div><div class="field">
     <label>Delivery Address</label>
     <textarea name="address" required placeholder="Door no, street, area"></textarea>
-   </div>
-
-   <div class="field">
+   </div><div class="field">
     <label>Pincode</label>
     <input name="pincode" required pattern="[0-9]{6}" placeholder="600043" inputmode="numeric">
-   </div>
-
-   <div class="field">
+   </div></div>
+<div class="card"><h3>Your details</h3><div class="field">
+    <label>Full Name</label>
+    <input name="customer_name" required placeholder="Your name">
+   </div><div class="field">
+    <label>Mobile Number</label>
+    <input name="phone" required type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile">
+   </div></div>
+<div class="card"><h3>Note for your order (optional)</h3><div class="field"><textarea name="note" maxlength="200" placeholder="Example: small pieces, call before coming"></textarea></div></div>
+<div class="card"><h3>Payment</h3><div class="field">
     <label>Payment Method</label>
     <select name="payment_method">
      <option value="Cash on Delivery">Cash on Delivery</option>
      <option value="UPI">UPI</option>
     </select>
-   </div>
-
-   <div class="modal-actions">
-    <button type="button" class="close-btn" onclick="closeCheckout()">Back</button>
-    <button class="checkout-btn" type="submit">Place Order</button>
-   </div>
-  </form>
+   </div></div>
+<div class="card" id="coBill"></div>
+<button class="checkout-btn" type="submit" style="width:100%">Place order</button>
+</form>
 
   <div class="note">Order availability and delivery will be confirmed by the store.</div>
  </div>
@@ -773,7 +854,7 @@ body{padding-bottom:80px}}
   <div class="success-next">
    <strong>🚚 What's Next?</strong>
    <br>
-   Your order will be delivered tomorrow, 7–10 AM, in Pallavaram.
+   Your order will be delivered on <b id="successWhen"></b>, 6–9 AM, in Pallavaram.
   </div>
 
   <button class="success-continue"
@@ -833,7 +914,7 @@ setInterval(()=>{if(!still&&startX===null&&!document.hidden&&Date.now()-held>250
 // real countdown to the 11 PM order close (IST)
 function clock(){
  const [h,m]=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'}).split(':').map(Number),left=23*60-(h*60+m);
- $('luxTime').textContent=h>=6&&h<23?`Order closes in ${Math.floor(left/60)}h ${left%60}m · Delivery tomorrow 7–10 AM`:'Pre-order opens at 6 AM';
+ $('luxTime').textContent=h>=6&&h<23?`Order closes in ${Math.floor(left/60)}h ${left%60}m · Delivery 6–9 AM`:'Pre-order opens at 6 AM';
 }
 clock();setInterval(clock,30000);
 })();
@@ -918,7 +999,16 @@ loadHeroBanner();
 
 let allProducts = [];
 let cart = [];
-let activeCategory = "All";
+function catOf(p) {
+ const t = (p.category + " " + p.name).toLowerCase();
+ if (/na+t+u|country/.test(t)) return "natu kozhi";
+ if (/prawn|shrimp|eral/.test(t)) return "prawns";
+ if (/mutton|goat/.test(t)) return "mutton";
+ if (/fish|meen|vanjaram/.test(t)) return "fish";
+ return /chicken|broiler/.test(t) ? "chicken" : "other";
+}
+const HANDLING = 29;
+let activeCategory = "Chicken";
 let isPlacingOrder = false;
 
 const MAX_WEIGHT_UNITS = 20;
@@ -1026,10 +1116,16 @@ function filterProducts(category) {
 
 function renderProducts() {
  const grid = document.getElementById("productGrid");
+ const soon = ["Natu Kozhi","Fish","Prawns"].includes(activeCategory) && !allProducts.some(p => catOf(p) === activeCategory.toLowerCase());
+ document.getElementById("pxSearch").hidden = soon;
+ if (soon) {
+  grid.innerHTML = `<div class="soon"><b>${activeCategory}</b><span>Coming soon</span><p>Indha category seekiram open aagum.</p><button type="button" onclick="document.querySelector('.catbar [data-cat=Chicken]').click()">Chicken paarunga</button></div>`;
+  return;
+ }
 
- const products = activeCategory === "All"
+ let products = activeCategory === "All"
   ? allProducts
-  : allProducts.filter(p => p.category === activeCategory);
+  : allProducts.filter(p => catOf(p) === activeCategory.toLowerCase());
 
  if (!products.length) {
   grid.innerHTML = `
@@ -1074,34 +1170,13 @@ function renderProducts() {
       ${money(unitPrice)}
       <small>/ ${priceLabel}</small>
      </div>
-
-     <div class="product-hint">${quantityLabel}</div>
-
-     <div class="product-quantity">
-      <button
-       type="button"
-       onclick="changeProductQuantity('${product.id}',-1)"
-       aria-label="Decrease quantity">−</button>
-
-     <strong id="productQty_${product.id}">
- ${getQuantityLabel(product, selectedQuantity)}
-</strong>
-
-      <button
-       type="button"
-       onclick="changeProductQuantity('${product.id}',1)"
-       aria-label="Increase quantity">+</button>
-     </div>
-
-     <div class="product-controls">
-      <button
-       class="add-btn"
-       style="width:100%"
-       type="button"
-       onclick="addProductToCart('${product.id}')">
-       Add
-      </button>
-     </div>
+     ${getCartQuantity(product.id) ? `
+     <div class="step">
+      <button type="button" onclick="updateCartItem('${product.id}',-1)" aria-label="Decrease">−</button>
+      <strong>${getQuantityLabel(product, getCartQuantity(product.id))}</strong>
+      <button type="button" onclick="updateCartItem('${product.id}',1)" aria-label="Increase">+</button>
+     </div>` : `
+     <button class="add-btn" type="button" onclick="addProductToCart('${product.id}')">Add to cart</button>`}
     </div>
    </article>`;
  }).join("");
@@ -1220,9 +1295,21 @@ function getCartSubtotal() {
  }, 0);
 }
 
+function renderCheckout() {
+ document.getElementById("coItems").innerHTML = cart.map(({product:p,quantity:q}) => `<div class="row"><span>${escapeHTML(p.name)}<br><b>${money(getLineTotal(p,q))}</b></span><span class="step"><button type="button" onclick="updateCartItem('${p.id}',-1)">−</button>${getQuantityLabel(p,q)}<button type="button" onclick="updateCartItem('${p.id}',1)">+</button></span></div>`).join("");
+ const sub = getCartSubtotal();
+ document.getElementById("coBill").innerHTML = `<div class="row"><span>Items</span><span>${money(sub)}</span></div><div class="row"><span>Handling fee</span><span>${money(HANDLING)}</span></div><hr><div class="row"><b>Total</b><b style="font-size:24px">${money(sub+HANDLING)}</b></div>`;
+ if (!cart.length) closeCheckout();
+}
+
 function updateCartCount() {
  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
  document.getElementById("cartCount").textContent = count;
+ if (allProducts.length) renderProducts();
+ const bar = document.getElementById("cartBar");
+ bar.hidden = !count;
+ document.getElementById("barText").textContent = `${cart.length} item${cart.length>1?"s":""} · ${money(getCartSubtotal())}`;
+ renderCheckout();
 }
 
 // ============================================
@@ -1281,9 +1368,10 @@ function renderCart() {
 
  footer.innerHTML = `
   <div class="cart-total">
-   <span>Subtotal</span>
-   <span>${money(getCartSubtotal())}</span>
+   <span>Total</span>
+   <span>${money(getCartSubtotal()+HANDLING)}</span>
   </div>
+  <p class="bill">Items ${money(getCartSubtotal())} + Handling fee ${money(HANDLING)}</p>
   <button class="checkout-btn" onclick="openCheckout()">
    Proceed to Checkout
   </button>`;
@@ -1319,6 +1407,7 @@ function openCheckout() {
  }
 
  closeCart();
+ renderCheckout();
 
  document.getElementById("checkoutModal").classList.add("show");
 }
@@ -1360,6 +1449,7 @@ function validateCustomer(customer) {
  return true;
 }
   function showOrderSuccess(orderId, paymentMethod) {
+ document.getElementById("successWhen").textContent = window.pickedDay || "your selected date";
  document.getElementById("successOrderId").textContent =
   orderId;
 
@@ -1404,6 +1494,10 @@ async function submitOrder(event) {
  };
 
  if (!validateCustomer(customer)) return;
+
+ // Saved inside address so the current database keeps it
+ const day = formData.get("delivery_date"), pin = formData.get("map_link");
+ customer.address += ` | Delivery: ${day}, 6-9 AM` + (pin ? ` | Map: ${pin}` : "") + (formData.get("note") ? ` | Note: ${formData.get("note")}` : "");
 
  // Validate product availability and quantity again
  for (const item of cart) {
@@ -1463,7 +1557,10 @@ async function submitOrder(event) {
   renderCart();
   renderProducts();
 
+  window.pickedDay = day;
   form.reset();
+  form.elements.map_link.value = "";
+  document.getElementById("pinMsg").textContent = "";
   closeCheckout();
 
   showOrderSuccess(data, customer.payment_method);
@@ -1535,13 +1632,11 @@ const first=new MutationObserver(()=>{if(!grid.querySelector('.product-card'))re
  <ul>
   <li><b>Order time</b><span>6 AM – 11 PM</span></li>
   <li><b>Delivery</b><span id="pxDate">Next day</span></li>
-  <li><b>Slot</b><span>7 – 10 AM</span></li>
+  <li><b>Slot</b><span>6–9 AM</span></li>
   <li><b>Area</b><span>Pallavaram only</span></li>
  </ul>
  <form method="dialog"><button class="primary-btn">Start pre-order</button></form>
 </dialog>
-<nav class="px-dock"><button onclick="scrollTo(0,0)">Home</button><button onclick="document.getElementById('shop').scrollIntoView()">Shop</button><button onclick="openCart()">Cart</button></nav>
-
 <script id="pxjs">
 (()=>{
 // Delivery area: add more pincodes here if needed
@@ -1556,7 +1651,7 @@ function tick(){
  document.getElementById('pxStatus').textContent=open?'Pre-order open till 11 PM':'Closed. Opens 6 AM';
  document.querySelector('.px-live').classList.toggle('off',!open);
  document.getElementById('pxDate').textContent=nextDay();
- slot.textContent='Delivery: '+nextDay()+', 7–10 AM · Pallavaram only';
+ slot.textContent='Delivery 6–9 AM · Pallavaram only';
 }
 tick();setInterval(tick,30000);
 const loc=document.querySelector('.location');if(loc)loc.textContent='📍 Pallavaram';
@@ -1629,6 +1724,84 @@ const draw=()=>{
 };
 addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(draw)}},{passive:true});
 draw();
+})();
+</script>
+<button id="cartBar" type="button" onclick="openCheckout()" hidden><span><span id="barText"></span><small>+ ₹29 handling fee</small></span><b>Choose slot</b></button>
+<script>
+(()=>{
+const f=document.getElementById('checkoutForm'),d=f.elements.delivery_date,msg=document.getElementById('pinMsg');
+const at=n=>new Date(Date.now()+n*864e5);
+const fmt=(t,o)=>t.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',...o});
+const iso=n=>at(n).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const cal=document.getElementById('cal');
+function dates(){
+ if(!d.value||d.value<iso(1))d.value=iso(1);
+ const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ let h=days.map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(days.indexOf(fmt(at(0),{weekday:'short'})));
+ for(let n=0;n<11;n++){
+  const v=iso(n);
+  h+=`<button type="button" data-d="${v}" aria-pressed="${v===d.value}" ${n?'':'disabled'}><b>${fmt(at(n),{day:'numeric'})}</b>${n?fmt(at(n),{month:'short'}):'Closed'}</button>`;
+  if(v===d.value)document.getElementById('dayText').textContent='Date: '+fmt(at(n),{weekday:'short',day:'numeric',month:'short'});
+ }
+ cal.innerHTML=h;
+}
+cal.onclick=e=>{const x=e.target.closest('button');if(x){d.value=x.dataset.d;dates()}};
+dates();f.addEventListener('reset',()=>setTimeout(()=>{d.value='';dates()}));
+document.addEventListener('visibilitychange',dates);
+document.getElementById('pinBtn').onclick=()=>{
+ if(!navigator.geolocation){msg.textContent='Location not supported. Type your address above.';return}
+ msg.textContent='Finding your location…';
+ navigator.geolocation.getCurrentPosition(p=>{
+  const link=`https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`;
+  f.elements.map_link.value=link;
+  msg.innerHTML=`Location pinned. <a href="${link}" target="_blank" rel="noopener"><u>Check on map</u></a>`;
+ },()=>{msg.textContent='Could not get location. Allow location access and tap again, or type your address.'},{enableHighAccuracy:true,timeout:15000});
+};
+})();
+</script>
+<dialog id="bulkDlg">
+ <form id="bulkForm" novalidate>
+  <button type="button" class="x" onclick="bulkDlg.close()" aria-label="Close">×</button>
+  <h2>Bulk / wholesale request</h2>
+  <p>It opens in WhatsApp. Tap Send there.</p>
+  <input name="n" placeholder="Name or business" aria-label="Name">
+  <input name="p" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit mobile" aria-label="Mobile">
+  <label>Needed on <input name="d" type="date"></label>
+  <input name="a" placeholder="Area" aria-label="Area">
+  <textarea name="w" rows="3" placeholder="25 kg chicken, 10 kg mutton" aria-label="What you need"></textarea>
+  <p id="bulkErr" role="alert"></p>
+  <button class="checkout-btn">Send on WhatsApp</button>
+ </form>
+</dialog>
+<script>
+function pickCat(b){
+ document.querySelectorAll('.catbar button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ filterProducts(b.dataset.cat);
+}
+document.querySelectorAll('.category-card,.viewall').forEach(c=>c.addEventListener('click',()=>{
+ document.querySelectorAll('.catbar button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===activeCategory));
+}));
+function openBulk(){document.getElementById('bulkDlg').showModal()}
+document.getElementById('bulkForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=Object.fromEntries(new FormData(e.target));
+ const bad=!f.n.trim()?'Enter your name.':!/^[6-9]\d{9}$/.test(f.p.trim())?'Enter a valid 10-digit mobile number.':!f.w.trim()?'Tell us what you need.':'';
+ document.getElementById('bulkErr').textContent=bad;
+ if(bad)return;
+ const text=`*Bulk / wholesale request*\nName: ${f.n}\nMobile: ${f.p}\nNeeded on: ${f.d||'-'}\nArea: ${f.a||'-'}\nItems: ${f.w}`;
+ location.href='https://wa.me/919092035926?text='+encodeURIComponent(text);
+});
+</script>
+<script>
+(async()=>{
+ const pill=document.querySelector('.px-live');
+ if(pill)document.getElementById('liveSlot').append(pill);
+ try{
+  const {data,error}=await sb.from('recipe_videos').select('title,youtube_id').order('created_at',{ascending:false});
+  if(error||!data||!data.length)return;
+  document.getElementById('recipeList').innerHTML=data.filter(r=>/^[\w-]{11}$/.test(r.youtube_id)).map(r=>`<a href="https://www.youtube.com/watch?v=${r.youtube_id}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${r.youtube_id}/hqdefault.jpg" alt="" loading="lazy"></span><b>${escapeHTML(r.title)}</b></a>`).join('');
+  document.getElementById('recipes').hidden=false;
+ }catch(e){console.error(e)}
 })();
 </script>
 </body>
